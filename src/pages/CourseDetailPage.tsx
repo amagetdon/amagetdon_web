@@ -870,7 +870,9 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
                   return (
                     <div className={`rounded-xl overflow-hidden ${hasPromo ? 'mt-6' : ''}`}>
                       <Suspense fallback={<div className="bg-gray-100 min-h-[600px] animate-pulse" />}>
-                        <StaticLandingEmbed src={STATIC_LANDINGS[staticSlug].src} title={course.title} onApply={applyFromImage} />
+                        <StaticLandingEmbed src={STATIC_LANDINGS[staticSlug].src} title={course.title}
+                          applyHrefs={STATIC_LANDINGS[staticSlug].applyHrefs} planCards={STATIC_LANDINGS[staticSlug].planCards}
+                          onApply={(i) => { if (i != null && i >= 0 && plans[i]) setPickedPlanId(plans[i].id); applyFromImage() }} />
                       </Suspense>
                     </div>
                   )
