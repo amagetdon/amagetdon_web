@@ -18,7 +18,8 @@ import GuestSignupModal from '../components/GuestSignupModal'
 import AfterPurchaseLinkModal from '../components/AfterPurchaseLinkModal'
 import LandingImage from '../components/LandingImage'
 import { isLandingDoc } from '../lib/landingTemplate/guard'
-import { STATIC_LANDINGS, staticLandingSlug } from '../lib/staticLandings'
+import { STATIC_LANDINGS, staticLandingSlug, isSecretLanding } from '../lib/staticLandings'
+import { setChromeHidden } from '../lib/chrome'
 import CouponSelector from '../components/CouponSelector'
 import PlanPicker from '../components/PlanPicker'
 import { planPrice, planSoldOut, type CoursePlanOption } from '../lib/coursePlans'
@@ -298,6 +299,20 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
     enabled: relatedIds.length > 0,
   })
   const relatedCourses = relatedQ.data ?? []
+
+  // 시크릿 화면(받은 HTML 랜딩 설정 secret) — 사이트 헤더·푸터·상담 버튼·탭 아이콘을 숨겨 아마겟돈 클래스가 드러나지 않게 한다
+  const secret = !!course && isSecretLanding(course.landing_mode, course.landing_doc)
+  useEffect(() => {
+    if (!secret) return
+    setChromeHidden(true)
+    const icons = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')]
+    const prev = icons.map((l) => l.href)
+    icons.forEach((l) => { l.href = 'data:,' })
+    return () => {
+      setChromeHidden(false)
+      icons.forEach((l, i) => { l.href = prev[i] })
+    }
+  }, [secret])
 
   const hasDeadline = !!course?.enrollment_deadline
   const isExpired = isClosed || (hasDeadline && timeLeft.hours === 0 && timeLeft.minutes === 0 && timeLeft.seconds === 0)
@@ -820,7 +835,7 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
           미리보기 모드 — 저장하지 않은 편집 상태입니다. 실제 화면과 다를 수 있어요.
         </div>
       )}
-      <PromoTopBanner settings={promo?.top_banner} />
+      {!secret && <PromoTopBanner settings={promo?.top_banner} />}
       <SeoHead override={{
         title: variant ? variant.title : course.seo?.title || course.title,
         description: variant ? variant.description : course.seo?.description || undefined,
@@ -1094,7 +1109,7 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
       </section>
 
       {/* 관련 강의 */}
-      {relatedCourses.length > 0 && (
+      {!secret && relatedCourses.length > 0 && (
         <section className="w-full bg-white py-12 border-t border-gray-100">
           <div className="max-w-[1200px] mx-auto px-5">
             <h2 className="text-xl font-bold text-gray-900 mb-6">관련 강의</h2>

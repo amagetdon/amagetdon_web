@@ -4,6 +4,7 @@
 //       (게시판 글은 제목과, 잠기지 않은 무료 글의 요약만)
 
 import { SITE, plain } from './public-data'
+import { isSecretLanding } from '../../src/lib/staticLandings'
 
 const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env
 const SUPABASE_URL = env.SUPABASE_URL || env.VITE_SUPABASE_URL || ''
@@ -113,6 +114,8 @@ interface Page {
   jsonld?: object[]
   noindex?: boolean
   ogType?: string
+  /** 시크릿 강의 화면 — 사이트 이름·메뉴·회사 정보·탭 아이콘을 붙이지 않는다 */
+  secret?: boolean
 }
 
 const crumbs = (items: [string, string][]) => ({
@@ -132,6 +135,7 @@ interface CourseRow {
   id: number; title: string; description: string | null; thumbnail_url: string | null; course_type: string | null
   original_price: number | null; sale_price: number | null; enrollment_start: string | null; enrollment_deadline: string | null
   scheduled_at: string | null; strengths: unknown; features: unknown; seo: Seo | null; updated_at: string | null
+  landing_mode?: string | null; landing_doc?: unknown
   instructor: { id: number; name: string; title: string | null } | null
 }
 const COURSE_COLS = 'id,title,description,thumbnail_url,course_type,original_price,sale_price,enrollment_start,enrollment_deadline,scheduled_at,strengths,features,seo,updated_at,instructor:instructors(id,name,title)'
@@ -224,7 +228,7 @@ const ROUTES: [RegExp, Handler][] = [
 
   [/^\/course\/(\d+)$/, async (m, s) => {
     // cohort_no(기수별 커리큘럼) 열이 아직 없는 환경이면 열 없이 한 번 더 읽는다
-    const sel = (extra: string) => `courses?id=eq.${m[1]}&is_published=eq.true&select=${COURSE_COLS},curriculum_items(week,label,description,sort_order${extra})`
+    const sel = (extra: string) => `courses?id=eq.${m[1]}&is_published=eq.true&select=${COURSE_COLS},landing_mode,landing_doc,curriculum_items(week,label,description,sort_order${extra})`
     const rows = ((await q(sel(',cohort_no'))) ?? (await q(sel('')))) as
       | (CourseRow & { curriculum_items: { week: number | null; label: string; description: string | null; sort_order: number; cohort_no?: number | null }[] })[]
       | null
@@ -234,6 +238,10 @@ const ROUTES: [RegExp, Handler][] = [
     const seo = c.seo || {}
     const who = c.instructor?.name
     const price = coursePrice(c)
+    // 시크릿 화면: 사이트 이름 없이 강의 제목만, 검색 노출 안 함, 본문(메뉴·회사 정보)·구조화 데이터 없음
+    if (isSecretLanding(c.landing_mode, c.landing_doc)) {
+      return { title: seo.title || c.title, description: seo.description || plain(c.description, 150) || c.title, image: seo.ogImage || c.thumbnail_url || undefined, noindex: true, secret: true }
+    }
     const desc = seo.description || plain(c.description, 150) || `${who ? `${who} 강사의 ` : ''}${c.title} — 아마겟돈 클래스 온라인 강의`
     // 기수별로 나뉜 강의는 진행 중인(가장 뒤) 기수와 공통 항목만
     const lastCohort = Math.max(0, ...(c.curriculum_items || []).map((i) => i.cohort_no ?? 0))
@@ -542,7 +550,7 @@ function headTags(page: Page, s: Settings, path: string): string {
     page.noindex || page.status === 404 ? '<meta name="robots" content="noindex" />' : '',
     page.status === 404 ? '' : `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:type" content="${esc(page.ogType || 'website')}" />`,
-    `<meta property="og:site_name" content="${esc(siteName)}" />`,
+    page.secret ? '' : `<meta property="og:site_name" content="${esc(siteName)}" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
     `<meta property="og:description" content="${esc(page.description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
@@ -581,6 +589,7 @@ function nav(): string {
 function assemble(shell: string, page: Page, s: Settings, path: string): string {
   const title = page.status === 404 ? `페이지를 찾을 수 없습니다 - ${site(s)}` : page.title
   let html = shell.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+  if (page.secret) html = html.replace(/<link rel="icon"[^>]*>/g, '<link rel="icon" href="data:," />')
   html = html.replace('</head>', `    ${headTags({ ...page, title }, s, path)}\n  </head>`)
   if (page.h1) {
     const main = `${nav()}<main><h1>${esc(page.h1)}</h1>${page.body || ''}</main>${footer(s)}`
