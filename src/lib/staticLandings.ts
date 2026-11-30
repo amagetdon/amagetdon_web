@@ -14,6 +14,9 @@ export interface StaticLanding {
   applyHrefs?: string[]
   /** 강의 상세 안에 넣었을 때 누르면 그 순서의 플랜(sort_order 순)을 골라 신청 흐름을 타는 가격 카드 선택자 */
   planCards?: string
+  /** 시크릿 화면 — 이 랜딩을 쓰는 강의 상세에서 사이트 헤더·푸터·상담 버튼·관련 강의·상단 배너·탭 아이콘을 숨기고,
+   *  제목·공유 미리보기에 사이트 이름을 붙이지 않는다(검색 노출 안 함). 목록 숨김은 어드민 강의의 '목록에서 숨기기'로 따로 켠다 */
+  secret?: boolean
 }
 
 const EUNWOO_REPLAY = {
@@ -32,6 +35,7 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     description: '폰 하나로 하는 AI 사진 부업. 12.21(월) 저녁 7:30 무료 LIVE 특강.',
     src: '/lp-assets/donjakga-free/index.html',
     redirect: '/course/148',
+    secret: true,
   },
   // 최원병 PROJECT SION 2기 유료 상세 — 강의 상세 화면에 넣어 쓴다. 신청 버튼(#price)·가격 카드(온라인·오프라인)는 사이트 결제 흐름을 탄다
   'choi-sion-2': {
@@ -42,6 +46,13 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     applyHrefs: ['#price'],
     planCards: '.pcards .pk',
   },
+}
+
+/** 강의 상세가 시크릿 화면인지 — 받은 HTML 방식(landing_mode 가 template 아님)이고 그 랜딩이 secret 일 때 */
+export function isSecretLanding(mode: unknown, doc: unknown): boolean {
+  if (mode === 'template') return false
+  const slug = staticLandingSlug(doc)
+  return !!(slug && STATIC_LANDINGS[slug].secret)
 }
 
 /** 강의 상세에 넣은 받은 HTML 랜딩 — courses.landing_doc 이 { static: '<slug>' } 이고 등록된 slug 일 때 */
