@@ -10,6 +10,10 @@ export interface StaticLanding {
   description: string
   /** 있으면 /lp/:slug 로 들어온 사람을 이 주소로 넘긴다(주소 뒤 UTM 유지). 화면 파일은 강의 상세 안에서 계속 쓴다 */
   redirect?: string
+  /** 강의 상세 안에 넣었을 때 사이트 신청 흐름을 탈 링크 주소(기본 a.cta·#apply 에 더해). 예: ['#price'] */
+  applyHrefs?: string[]
+  /** 강의 상세 안에 넣었을 때 누르면 그 순서의 플랜(sort_order 순)을 골라 신청 흐름을 타는 가격 카드 선택자 */
+  planCards?: string
 }
 
 const EUNWOO_REPLAY = {
@@ -28,6 +32,15 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     description: '폰 하나로 하는 AI 사진 부업. 12.21(월) 저녁 7:30 무료 LIVE 특강.',
     src: '/lp-assets/donjakga-free/index.html',
     redirect: '/course/148',
+  },
+  // 최원병 PROJECT SION 2기 유료 상세 — 강의 상세 화면에 넣어 쓴다. 신청 버튼(#price)·가격 카드(온라인·오프라인)는 사이트 결제 흐름을 탄다
+  'choi-sion-2': {
+    title: 'PROJECT SION 2기 · 최원병 단장의 법인영업 성공공식',
+    description: '정책자금 다음 5년, 사옥·수출 컨설팅 공식. 4주 마스터클래스 (온라인반·오프라인반).',
+    src: '/lp-assets/choi-sion-2/index.html',
+    redirect: '/course/153',
+    applyHrefs: ['#price'],
+    planCards: '.pcards .pk',
   },
 }
 
