@@ -18,6 +18,7 @@ import GuestSignupModal from '../components/GuestSignupModal'
 import AfterPurchaseLinkModal from '../components/AfterPurchaseLinkModal'
 import LandingImage from '../components/LandingImage'
 import { parseCountLink } from '../lib/landingOverlay'
+import { usePrefetchLandingImages } from '../hooks/usePrefetchLandingImages'
 import { isLandingDoc } from '../lib/landingTemplate/guard'
 import { STATIC_LANDINGS, staticLandingSlug, isSecretLanding } from '../lib/staticLandings'
 import { setChromeHidden } from '../lib/chrome'
@@ -83,6 +84,9 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
     return { ...serverCourse, ...previewOverrides } as typeof serverCourse
   }, [serverCourse, previewOverrides])
   useEffect(() => { webhookService.markLandingEntry() }, [])
+  // 상세 이미지 — 첫 화면 뒤에 나머지를 위에서부터 미리 받아 둔다(스크롤 시 빈 칸 방지)
+  const landingImagesRef = useRef<HTMLDivElement>(null)
+  usePrefetchLandingImages(landingImagesRef, course?.landing_image_urls?.join('|'))
   const navigate = useNavigate()
   const { user, profile, refreshProfile, isAdmin, loading: authLoading } = useAuth()
   const { blockIfClosed } = useClosedAccessGuard()
@@ -901,7 +905,7 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
                   )
                 }
                 return (
-                  <div className={`bg-gray-100 rounded-xl overflow-hidden ${hasPromo ? 'mt-6' : ''}`}>
+                  <div ref={landingImagesRef} className={`bg-gray-100 rounded-xl overflow-hidden ${hasPromo ? 'mt-6' : ''}`}>
                     {urls.map((url, idx) => {
                       const key = `${url}-${idx}`
                       const link = (links[idx] || '').trim()
