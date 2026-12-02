@@ -17,6 +17,7 @@ import { landingCategoryService } from '../services/landingCategoryService'
 import GuestSignupModal from '../components/GuestSignupModal'
 import AfterPurchaseLinkModal from '../components/AfterPurchaseLinkModal'
 import LandingImage from '../components/LandingImage'
+import { parseCountLink } from '../lib/landingOverlay'
 import { isLandingDoc } from '../lib/landingTemplate/guard'
 import { STATIC_LANDINGS, staticLandingSlug, isSecretLanding } from '../lib/staticLandings'
 import { setChromeHidden } from '../lib/chrome'
@@ -905,8 +906,11 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
                       const key = `${url}-${idx}`
                       const link = (links[idx] || '').trim()
                       // 홍보 영상·이미지가 없으면 첫 장이 첫 화면 대표 이미지 — 그 장만 바로, 나머지는 가까워질 때
-                      const img = <LandingImage src={url} alt={`${shownTitle} 상세 ${idx + 1}`} eager={idx === 0 && !hasPromo} />
-                      if (!link) return <Fragment key={key}>{img}</Fragment>
+                      // #count:x,y,w,h — 이미지 속 숫자 칸(예: '지금 N 명') 위에 '지금 N명 신청 중' 숫자를 덮는다. 숫자를 안 쓰는 강의면 그림 그대로.
+                      const countBox = parseCountLink(link)
+                      const overlay = countBox && applicantCount != null ? { box: countBox, text: applicantCount.toLocaleString() } : undefined
+                      const img = <LandingImage src={url} alt={`${shownTitle} 상세 ${idx + 1}`} eager={idx === 0 && !hasPromo} overlay={overlay} />
+                      if (!link || countBox) return <Fragment key={key}>{img}</Fragment>
                       // #apply: 상세 이미지 속 '신청' 버튼 그림 — 아래 신청 버튼과 같은 흐름(비로그인 → 로그인 후 복귀해 신청 이어짐)
                       if (link === '#apply') {
                         return (
