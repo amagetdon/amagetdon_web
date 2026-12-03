@@ -9,14 +9,19 @@ import ReviewForm from './ReviewForm'
 interface CourseReviewSectionProps {
   courseId: number
   courseName: string
+  /** 이 강의 상세에 후기를 함께 보여줄 강의(이전 기수 등) — courses.review_course_ids */
+  extraCourseIds?: number[] | null
 }
 
 const PER_PAGE = 4
+const NO_EXTRA: number[] = []
 
 export default function CourseReviewSection({
   courseId,
   courseName,
+  extraCourseIds,
 }: CourseReviewSectionProps) {
+  const extra = (extraCourseIds ?? NO_EXTRA).filter((id) => id !== courseId)
   const { user } = useAuth()
   const { purchased } = usePurchaseCheck(courseId)
 
@@ -26,16 +31,16 @@ export default function CourseReviewSection({
 
   // course review 통계 (평균/총개수) — dedup, 같은 courseId 로 여러 컴포넌트에서 호출해도 1번만
   const statsQ = useQuery({
-    queryKey: ['course-review-stats', courseId],
-    queryFn: () => reviewService.getCourseStats(courseId),
+    queryKey: ['course-review-stats', courseId, extra],
+    queryFn: () => reviewService.getCourseStats(courseId, extra),
   })
   const avgRating = statsQ.data?.avgRating ?? 0
   const totalCount = statsQ.data?.totalCount ?? 0
 
   // course review 목록 — 페이지별 캐싱
   const listQ = useQuery({
-    queryKey: ['course-reviews', courseId, page, PER_PAGE],
-    queryFn: () => reviewService.getByCourse(courseId, page, PER_PAGE),
+    queryKey: ['course-reviews', courseId, page, PER_PAGE, extra],
+    queryFn: () => reviewService.getByCourse(courseId, page, PER_PAGE, extra),
   })
   const reviews = listQ.data?.data ?? []
   const loading = listQ.isLoading
