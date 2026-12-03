@@ -28,9 +28,10 @@ as $$
   where pl.course_id = p_course_id;
 $$;
 
--- 3) 비로그인은 구매 내역 id·course_id 두 칸만
-revoke select on table public.purchases from anon;
-grant select (id, course_id) on table public.purchases to anon;
+-- 3) (취소됨) 비로그인 칸 축소는 하지 않는다. courses·ebooks 의 "구매한 강의 보기" 정책이 purchases.user_id 를 읽기 때문에
+--    anon 의 user_id 권한을 빼면 비로그인 강의 상세가 권한 오류로 "찾을 수 없음"이 된다(12/3 밤~12/4 새벽 장애).
+--    대신 4) 의 정책(본인·관리자만)으로 비로그인은 0건만 보인다.
+grant select on table public.purchases to anon;
 
 -- 4) 강의별 신청 건수 함수("지금 N명 신청 중"·정원) + 구매 내역은 본인·관리자만
 create or replace function public.get_course_enrollment_count(p_course_id integer)
