@@ -83,6 +83,15 @@ export const purchaseService = {
     return data
   },
 
+  // 강의별 신청(구매) 건수 — '지금 N명 신청 중'·정원 판단용. 구매 내역은 본인·관리자만 읽을 수 있어
+  // 건수만 돌려주는 서버 함수로 센다. 함수가 아직 없으면(SQL 적용 전) 예전 방식으로 센다.
+  async countByCourse(courseId: number): Promise<number> {
+    const { data, error } = await supabase.rpc('get_course_enrollment_count' as never, { p_course_id: courseId } as never)
+    if (!error && data != null) return Number(data)
+    const { count } = await supabase.from('purchases').select('id', { count: 'exact', head: true }).eq('course_id', courseId)
+    return count ?? 0
+  },
+
   async checkOwnership(
     userId: string,
     courseId?: number | null,

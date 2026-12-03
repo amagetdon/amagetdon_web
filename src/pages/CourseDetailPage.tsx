@@ -255,8 +255,7 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
     queryKey: ['course-enrollment-count', courseId],
     queryFn: async () => {
       if (!courseId) return 0
-      const { count } = await supabase.from('purchases').select('id', { count: 'exact', head: true }).eq('course_id', courseId)
-      return count ?? 0
+      return purchaseService.countByCourse(courseId)
     },
     enabled: courseId != null,
   })

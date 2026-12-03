@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { useAuth } from '../contexts/AuthContext'
 import { useCourse } from '../hooks/useCourses'
-import { supabase } from '../lib/supabase'
 import { purchaseService } from '../services/purchaseService'
 import { webhookService } from '../services/webhookService'
 import { webhookScheduleService } from '../services/webhookScheduleService'
@@ -79,7 +78,7 @@ function SecretGame({ cfg }: { cfg: (typeof SECRET_PAGES)[string] }) {
         setDone(true)
         return
       }
-      const { count } = await supabase.from('purchases').select('id', { count: 'exact', head: true }).eq('course_id', course.id)
+      const count = await purchaseService.countByCourse(course.id)
       await purchaseService.enrollFree({ courseId: course.id })
       const isPreAlert = course.course_type === 'pre_alert'
       // 129 상세와 같은 후속 처리: 신청 알림톡 + D-N 예약 알림톡 + 정원 도달 알림
