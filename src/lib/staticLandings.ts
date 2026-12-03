@@ -14,6 +14,10 @@ export interface StaticLanding {
   applyHrefs?: string[]
   /** 강의 상세 안에 넣었을 때 누르면 그 순서의 플랜(sort_order 순)을 골라 신청 흐름을 타는 가격 카드 선택자 */
   planCards?: string
+  /** 강의 상세 안에 넣었을 때 누르면 신청 흐름을 타는 요소 선택자(링크가 아닌 버튼 모양 칸·그림). 예: '#cut-new-05' */
+  applySelectors?: string
+  /** 강의 상세 안에 넣었을 때 글자를 '지금 N명 신청 중' 숫자로 바꿀 요소 선택자 */
+  countSelector?: string
   /** 시크릿 화면 — 이 랜딩을 쓰는 강의 상세에서 사이트 헤더·푸터·상담 버튼·관련 강의·상단 배너·탭 아이콘을 숨기고,
    *  제목·공유 미리보기에 사이트 이름을 붙이지 않는다(검색 노출 안 함). 목록 숨김은 어드민 강의의 '목록에서 숨기기'로 따로 켠다 */
   secret?: boolean
@@ -45,6 +49,23 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     redirect: '/course/153',
     applyHrefs: ['#price'],
     planCards: '.pcards .pk',
+  },
+  // 김나영 TOT 4기 유료 상세(움직이는 HTML) — 강의 155. 신청 버튼은 첫 화면 얼리버드 버튼·5번째 신청 버튼 그림.
+  // 'N명이 보는 중' 의 N 은 강의 상세의 신청자 수 숫자로 채운다
+  'kim-tot-4': {
+    title: 'TOT 설계사의 하이엔드 세일즈 비법 4기',
+    description: 'TOT 재무설계사 · 홀라이프 대표 김나영의 하이엔드 세일즈 비법 4기.',
+    src: '/lp-assets/kim-tot-4/index.html',
+    redirect: '/course/155',
+    applySelectors: '#cut-main .pulse01, #cut-main .pulse01 + div, #cut-new-05', // + div = 버튼 위 반짝임 막
+    countSelector: '[data-live="viewers"]',
+  },
+  // 최형기 AI 병원 홈페이지 블로그 무료특강(12/18 19:30, 움직이는 HTML) — 강의 42. 신청 버튼은 a[href="#apply"]
+  'choi-ai-blog-3': {
+    title: 'AI 병원 홈페이지 블로그로 월 300 벌기',
+    description: 'AI 병원 홈페이지 블로그로 월 300 벌기 무료 LIVE 특강. 12.18(목) 저녁 7:30.',
+    src: '/lp-assets/choi-ai-blog-3/index.html',
+    redirect: '/course/42',
   },
 }
 

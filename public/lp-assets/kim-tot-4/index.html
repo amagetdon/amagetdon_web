@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나영 4기 상세페이지 통랜딩</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@500&family=Gowun+Dodum&display=swap">
+<style>
+html,body{margin:0;background:#0d0d0d}
+#stage{width:1000px;margin:0 auto;transform-origin:top center}
+.cut{display:block;width:1000px;overflow:hidden}
+
+
+@keyframes rot01{0%{opacity:0;transform:translateY(16px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-16px)}}
+.rot01{animation:rot01 9.6s ease-in-out infinite both}
+@keyframes blk01{0%,49%{opacity:1}50%,100%{opacity:0.15}}
+@keyframes shine01{0%,55%{transform:translateX(-140%) skewX(-18deg)}85%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes pulse01{0%,100%{box-shadow:0 0 0 0 rgba(226, 190, 110, 0.55)}60%{box-shadow:0 0 0 18px rgba(226, 190, 110, 0)}}
+@keyframes tick01{0%{transform:translateY(-10px);opacity:0.4}20%,100%{transform:none;opacity:1}}
+.blk01{animation:blk01 1s steps(1) infinite}
+.shine01{animation:shine01 4.5s ease-in-out infinite}
+.pulse01{animation:pulse01 1.8s ease-out infinite}
+.tick01{display:block;animation:tick01 1s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.rot01{animation:none}.rot01:not(:first-child){display:none}.blk01,.shine01,.pulse01,.tick01{animation:none}.shine01{display:none}}
+
+
+
+@keyframes pop02{0%{opacity:0;transform:scale(0.88)}4%{opacity:1;transform:scale(1.04)}7%,100%{opacity:1;transform:scale(1)}}
+@keyframes draw02{0%,6%{stroke-dashoffset:560}16%,100%{stroke-dashoffset:0}}
+@keyframes noti02{0%{opacity:0;transform:translateY(-34px) scale(0.96)}3%{opacity:1;transform:translateY(5px) scale(1.01)}5%,93%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ring02{0%{box-shadow:0 0 0 0 rgba(224, 69, 44, 0.75)}70%,100%{box-shadow:0 0 0 22px rgba(224, 69, 44, 0)}}
+.pop02{animation:pop02 8s cubic-bezier(0.2,0.8,0.2,1) infinite both}
+.draw02{animation:draw02 8s ease-out infinite both}
+.noti02{animation:noti02 10s cubic-bezier(0.2,0.8,0.2,1) infinite both}
+.ring02{animation:ring02 1.5s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.pop02,.draw02,.noti02,.ring02{animation:none}}
+.tex02{background:#131313 url(a/01-aa50521196.webp) top center / 1000px 1300px repeat-y}
+
+
+
+.s03{background-image:url(a/02-27c2c29723.webp);background-size:1000px 7150px;background-repeat:no-repeat}
+@keyframes pop03{0%{opacity:0;transform:translateY(40px)}4%{opacity:1;transform:translateY(-5px)}6%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes bob03{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pop03{animation:pop03 12s cubic-bezier(0.2,0.8,0.2,1) infinite both}
+.bob03{animation:bob03 3.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.pop03,.bob03{animation:none}}
+
+
+
+@keyframes hl{0%,4%{background-size:0% 100%;color:#ffffff}16%{background-size:100% 100%;color:#ffffff}20%,93%{background-size:100% 100%;color:#161512}100%{background-size:0% 100%;color:#ffffff}}
+@keyframes floaty{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+@keyframes glow{0%{opacity:.55;transform:scale(.94)}100%{opacity:1;transform:scale(1.06)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes shine{0%,55%{left:-60%}75%,100%{left:130%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes pop{0%,20%{transform:scale(1)}26%{transform:scale(1.2)}34%,100%{transform:scale(1)}}
+.hl{background-image:linear-gradient(#f2d34f,#f2d34f);background-repeat:no-repeat;background-position:left center;animation:hl 4s ease-in-out infinite}
+.crown{animation:floaty 2s ease-in-out infinite alternate}
+.glint{opacity:0;filter:drop-shadow(0 0 10px rgba(255,236,170,1));animation:glint 2s ease-in-out infinite}
+@keyframes ff{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}75%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1)}}
+.ff{opacity:0;animation:ff 4s linear infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(30deg)}60%{opacity:.9}}
+.cglow{animation:glow 2s ease-in-out infinite alternate}
+.tw{animation:twinkle 2s ease-in-out infinite}
+.arw{animation:bounce 1s ease-in-out infinite}
+.shine{animation:shine 4s ease-in-out infinite}
+.blink{animation:blink 1s ease-in-out infinite}
+.num{display:inline-block;animation:pop 4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.ff,.glint,.hl,.crown{animation:none}.hl{background-size:100% 100%;color:#161512}}
+
+
+
+
+
+
+
+
+
+@keyframes urg08{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,59,31,0.7)}50%{transform:scale(1.07);box-shadow:0 0 0 14px rgba(255,59,31,0)}}
+@keyframes blk08{0%,49%{opacity:1}50%,100%{opacity:0.15}}
+@keyframes roll08{0%{transform:translateY(0)}45%,100%{transform:translateY(-95%)}}
+.roll08{animation:roll08 4s cubic-bezier(0.2,0.7,0.2,1) infinite}
+.urg08{animation:urg08 0.9s ease-in-out infinite}
+.blk08{animation:blk08 0.6s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.urg08,.blk08{animation:none}.roll08{animation:none;transform:translateY(-95%)}}
+
+
+
+@keyframes slam09{from{opacity:0;transform:translateY(-34px) rotate(var(--r))}to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+@keyframes drop09{from{opacity:0;transform:translateY(-60px) rotate(var(--r))}to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+@keyframes inl09{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes ln09{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop09{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+@keyframes bang09{0%{opacity:0;transform:scale(0.2)}2%{opacity:1;transform:scale(1.12)}3.2%{transform:scale(0.97)}4.2%,100%{opacity:1;transform:scale(1)}}
+.s09{background-image:url(a/03-e24c68eccc.webp);background-size:1000px 10040px;background-repeat:no-repeat}
+.bang09{animation:bang09 14s cubic-bezier(0.2,0.9,0.2,1) infinite both}
+@keyframes glow09{0%,100%{box-shadow:0 0 14px var(--g)}50%{box-shadow:0 0 34px var(--g),0 0 60px var(--g)}}
+.slam09{display:inline-block;transform:rotate(var(--r));animation:slam09 0.6s ease-out both}
+.drop09{transform:rotate(var(--r));animation:drop09 0.7s ease-out both}
+.inl09{animation:inl09 0.6s ease-out both}
+.ln09{transform-origin:left center;animation:ln09 0.4s ease-out both}
+.pop09{animation:pop09 0.5s ease-out both}
+.glow09{animation:glow09 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.slam09,.drop09,.inl09,.ln09,.pop09,.glow09,.bang09{animation:none}}
+
+
+
+
+
+
+@keyframes l10in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes l10hl{from{background-size:0% 46%}to{background-size:100% 46%}}
+.l10{animation:l10in 1.1s ease-out both}
+.h10{background:linear-gradient(#fce87a,#fce87a) left 78% / 0% 46% no-repeat;animation:l10hl 0.9s ease-out 4.4s forwards}
+@media (prefers-reduced-motion: reduce){.l10{animation:none}.h10{animation:none;background-size:100% 46%}}
+
+
+
+.s11{background-image:url(a/04-1f6cc7ddd6.webp);background-size:1000px 4316px;background-repeat:no-repeat}
+@keyframes slam11{0%{opacity:0;transform:scale(2.6)}2.5%{opacity:1;transform:scale(0.92)}4%{transform:scale(1.05)}5.5%,95%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes pop11{0%{opacity:0;transform:translateY(36px)}4%{opacity:1;transform:translateY(-5px)}6%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes bob11{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.slam11{animation:slam11 12s cubic-bezier(0.2,0.8,0.2,1) infinite both}
+.pop11{animation:pop11 12s cubic-bezier(0.2,0.8,0.2,1) infinite both}
+.bob11{animation:bob11 3.4s ease-in-out infinite}
+.bob11.d2{animation-delay:0.5s}.bob11.d3{animation-delay:1s}
+@media (prefers-reduced-motion: reduce){.slam11,.pop11,.bob11{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<section class="cut" id="cut-main"><div style="position: relative; width: 1000px; height: 2402px; overflow: hidden; background: #131313; font-family: 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">
+<img src="a/05-9c505e7938.webp" alt="01 얼리버드 · 도입부" style="display: block; width: 1000px; height: 2402px">
+<div data-live="toast" style="position: absolute; left: 182px; top: 64px; width: 636px; height: 132px; box-sizing: border-box; border: 2px solid #5d4c29; border-radius: 30px; background: #15130f; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-left: 50px"><div style="display: flex; align-items: center; gap: 12px"><span class="blk01" aria-hidden="true" style="display: block; width: 12px; height: 12px; border-radius: 50%; background: #e0452c"></span><span style="font-size: 21px; font-weight: 400; letter-spacing: 0.04em; color: #a9a294"><span data-v="tt"></span></span></div><div style="margin-top: 8px; font-size: 27px; font-weight: 400; letter-spacing: 0.035em; color: #f1ece0; white-space: nowrap"><b data-live="toast-name" style="font-weight: 800; color: #f0d58c"><span data-v="tn"></span></b> <span data-v="tm"></span></div></div>
+<div style="position: absolute; left: 60px; top: 1286px; width: 208px; height: 164px; box-sizing: border-box; border: 2px solid #4a3e22; border-radius: 6px; background: linear-gradient(180deg, #201b14 0%, #110f0c 100%); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Noto Serif KR', 'Noto Serif CJK KR', serif; font-size: 76px; font-weight: 500; line-height: 84px; color: #f1ece0"><span data-v="d"></span></span><span style="margin-top: 8px; font-size: 20px; font-weight: 500; letter-spacing: 0.2em; color: #8f8a7c">DAYS</span></div>
+<div style="position: absolute; left: 284px; top: 1286px; width: 208px; height: 164px; box-sizing: border-box; border: 2px solid #4a3e22; border-radius: 6px; background: linear-gradient(180deg, #201b14 0%, #110f0c 100%); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Noto Serif KR', 'Noto Serif CJK KR', serif; font-size: 76px; font-weight: 500; line-height: 84px; color: #f1ece0"><span data-v="h"></span></span><span style="margin-top: 8px; font-size: 20px; font-weight: 500; letter-spacing: 0.2em; color: #8f8a7c">HOURS</span></div>
+<div style="position: absolute; left: 508px; top: 1286px; width: 208px; height: 164px; box-sizing: border-box; border: 2px solid #4a3e22; border-radius: 6px; background: linear-gradient(180deg, #201b14 0%, #110f0c 100%); display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Noto Serif KR', 'Noto Serif CJK KR', serif; font-size: 76px; font-weight: 500; line-height: 84px; color: #f1ece0"><span data-v="m"></span></span><span style="margin-top: 8px; font-size: 20px; font-weight: 500; letter-spacing: 0.2em; color: #8f8a7c">MIN</span></div>
+<div style="position: absolute; left: 732px; top: 1286px; width: 208px; height: 164px; box-sizing: border-box; border: 2px solid #c15848; border-radius: 6px; background: linear-gradient(180deg, #651b14 0%, #2e0d0a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="tick01" style="font-family: 'Noto Serif KR', 'Noto Serif CJK KR', serif; font-size: 76px; font-weight: 500; line-height: 84px; color: #ffd9a0"><span data-v="s"></span></span><span style="margin-top: 8px; font-size: 20px; font-weight: 500; letter-spacing: 0.2em; color: #8f8a7c">SEC</span></div>
+<div class="pulse01" aria-hidden="true" style="position: absolute; left: 60px; top: 2080px; width: 880px; height: 124px"></div>
+<div aria-hidden="true" style="position: absolute; left: 60px; top: 2080px; width: 880px; height: 124px; overflow: hidden; border-radius: 6px"><div class="shine01" style="animation-delay: 1.2s; width: 30%; height: 100%; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0) 100%)"></div></div>
+</div></section>
+<section class="cut" id="cut-new-02"><div style="width: 1000px; height: 4171px; background: #131313; font-family: 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">
+<div class="tex02" style="position: relative; width: 1000px; height: 1680px; overflow: hidden; color: #ffffff; text-align: center">
+<div style="position: absolute; left: 0; right: 0; top: 86px; display: flex; align-items: center; justify-content: center; gap: 22px"><span aria-hidden="true" style="display: block; width: 50px; height: 1px; background: #dcb65a"></span><span style="font-size: 27px; font-weight: 500; letter-spacing: 0.02em; color: #d8c79a">만날 사람, 계약 걱정이 필요 없어지는</span><span aria-hidden="true" style="display: block; width: 50px; height: 1px; background: #dcb65a"></span></div>
+<div style="position: absolute; left: 0; right: 0; top: 142px; font-size: 86px; font-weight: 900; font-style: italic; line-height: 104px; letter-spacing: -0.03em">TOT 설계사의</div>
+<div style="position: absolute; left: 0; right: 0; top: 246px; font-size: 92px; font-weight: 900; font-style: italic; line-height: 110px; letter-spacing: -0.03em; color: #dcb65a">하이엔드 세일즈 비법</div>
+<div style="position: absolute; left: 0; right: 0; top: 374px; font-size: 29px; font-weight: 400; line-height: 50px; letter-spacing: -0.02em; color: #b9b3a4">TOT(전 세계 상위 0.1% 금융인)이 검증한<br>보험 수익화의 모든 것, <b style="font-weight: 800; color: #ffffff">모두 가져가시면 됩니다.</b></div>
+<img src="a/06-ab6f9bb0ee.webp" alt="김나영 강사" style="position: absolute; left: 130px; top: 470px; width: 740px; height: 594px">
+<div class="pop02" style="animation-delay: 0.4s; position: absolute; left: 50px; top: 1056px; width: 900px; box-sizing: border-box; padding: 10px; background: #1a1611; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55)">
+<div style="border: 2px solid #b8912f; padding: 40px 20px 46px; background: linear-gradient(180deg, #221c12 0%, #15120d 100%); display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 28px; font-weight: 500; line-height: 42px; letter-spacing: -0.02em; color: #c9c2b0">이 강의는 어떤 상황에서도</span>
+<span style="margin-top: 6px; font-size: 62px; font-weight: 900; line-height: 80px; letter-spacing: -0.03em; color: #dcb65a">이직을 권유하지 않습니다.</span>
+<svg aria-hidden="true" width="560" height="14" viewBox="0 0 560 14" style="display: block; margin-top: 4px"><path class="draw02" d="M4 9 C 150 2, 400 2, 556 8" fill="none" stroke="#dcb65a" stroke-width="3" stroke-linecap="round" stroke-dasharray="560" stroke-dashoffset="0"/></svg>
+<span style="margin-top: 22px; font-size: 26px; font-weight: 400; line-height: 40px; letter-spacing: -0.02em; color: #b9b3a4">보험 비즈니스를 통해 <b style="font-weight: 800; color: #ffffff">수익 구조를 만드는 교육만 제공</b>합니다.</span>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 499px; top: 1368px; width: 2px; height: 146px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, #ffffff 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 1538px; font-size: 60px; font-weight: 800; line-height: 80px; letter-spacing: -0.03em">혹시 이런 상황 아닌가요?</div>
+</div>
+<div style="position: relative; width: 1000px; height: 2491px; overflow: hidden"><img src="a/07-7b9ffa38bc.webp" alt="공감 · 미모지 (수정본 그대로)" style="display: block; width: 1000px; height: 4171px; margin-top: -1680px"><img src="a/08-c7d2b7920f.webp" alt="" style="position: absolute; left: 36px; top: 516px; width: 928px; height: 680px">
+<img class="noti02" src="a/09-3025fe928b.webp" alt="알림: 이*영 고객님, 죄송한데 보험이 이미 있어서 만나지 않아도 될 것 같습니다." style="animation-delay: 0.5s; position: absolute; left: 60px; top: 537px; width: 880px; height: 141px">
+<img class="noti02" src="a/10-9341abdf01.webp" alt="알림: 박*수 고객님, 다른 곳에서 하기로 했어요, 거기가 더 저렴해서요." style="animation-delay: 1.5s; position: absolute; left: 60px; top: 700px; width: 880px; height: 140px">
+<img class="noti02" src="a/11-db51ee2b8a.webp" alt="알림: 지점장님, 업적 마감 보고 해주세요." style="animation-delay: 2.5s; position: absolute; left: 60px; top: 862px; width: 880px; height: 141px">
+<div class="noti02" style="animation-delay: 3.5s; position: absolute; left: 48px; top: 1012px; width: 904px; height: 170px"><img src="a/12-a65b94e068.webp" alt="알림: 업적 마감 D-4, 목표 월납 100 · 현재 업적 17.4 · 달성률 17.4%" style="display: block; width: 904px; height: 170px"><div class="ring02" aria-hidden="true" style="position: absolute; left: 14px; top: 16px; width: 876px; height: 142px; border-radius: 30px"></div></div></div>
+</div></section>
+<section class="cut" id="cut-new-03"><div style="width: 1000px; height: 7050px; background: #141414; font-family: 'Noto Sans KR', sans-serif">
+<div style="position: relative; width: 1000px; height: 5650px; overflow: hidden"><img src="a/02-27c2c29723.webp" alt="03 자산 전체 · POINT" style="display: block; width: 1000px; height: 7150px">
+<div aria-hidden="true" style="position: absolute; left: 140px; top: 610px; width: 660px; height: 500px; background: #080808"><div class="bob03"><div class="s03" style="width: 660px; height: 500px; background-position: -140px -610px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 90px; top: 2540px; width: 805px; height: 812px; background: #313131"><div class="pop03" style="animation-delay: 0.4s"><div class="s03" style="width: 805px; height: 812px; background-position: -90px -2540px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 90px; top: 3362px; width: 805px; height: 810px; background: #313131"><div class="pop03" style="animation-delay: 1.0s"><div class="s03" style="width: 805px; height: 810px; background-position: -90px -3362px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 90px; top: 4204px; width: 805px; height: 812px; background: #313131"><div class="pop03" style="animation-delay: 1.6s"><div class="s03" style="width: 805px; height: 812px; background-position: -90px -4204px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 90px; top: 5032px; width: 805px; height: 590px; background: #313131"><div class="pop03" style="animation-delay: 2.2s"><div class="s03" style="width: 805px; height: 590px; background-position: -90px -5032px"></div></div></div>
+</div>
+<div style="position: relative; height: 1400px; overflow: hidden; background: linear-gradient(180deg, #313131 0px, #1a1a1a 260px, #121212 100%); display: flex; flex-direction: column; align-items: center; padding-top: 110px; box-sizing: border-box; color: #ffffff">
+<div style="position: absolute; left: 50%; top: 520px; width: 1100px; height: 700px; margin-left: -550px; border-radius: 50%; background: radial-gradient(closest-side, rgba(214, 170, 84, 0.20), rgba(214, 170, 84, 0) 100%)"></div>
+<div style="position: relative; display: flex; gap: 6px"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#f2cf5b"></path></svg><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#f2cf5b"></path></svg><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z" fill="#f2cf5b"></path></svg></div>
+<div style="position: relative; margin-top: 14px; font-size: 46px; font-weight: 500; color: #ffffff; letter-spacing: -0.01em">이런 분들께</div>
+<div style="position: relative; margin-top: 2px; font-size: 76px; font-weight: 900; color: #f2cf5b; letter-spacing: -0.03em; line-height: 1.15">추천합니다!</div>
+<div style="position: relative; margin-top: 56px; display: grid; grid-template-columns: repeat(2, 400px); gap: 28px">
+<div class="pop03" style="animation-delay: 3.05s; height: 440px; box-sizing: border-box; border: 1.5px solid #a3843d; border-radius: 28px; background: linear-gradient(180deg, #2b2720 0%, #1c1a15 100%); box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.12), 0 14px 30px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6 H38 L50 18 V58 H16 Z" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linejoin="round"></path><path d="M38 6 V18 H50" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linejoin="round"></path><path d="M22 28 L29 35 L34 31 L43 43" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M37 43 H43 V37" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="margin-top: 24px; font-size: 31px; font-weight: 500; line-height: 1.45; color: #ece6d4">계약은 나가는데...<br><b style="color: #ffffff">단가가 너무 낮은 분</b></div>
+<div style="margin-top: 22px; padding: 8px 20px; border-radius: 999px; background: #e3c06a; font-size: 22px; font-weight: 800; color: #161511">월납 낮음</div>
+</div><div class="pop03" style="animation-delay: 3.30s; height: 440px; box-sizing: border-box; border: 1.5px solid #a3843d; border-radius: 28px; background: linear-gradient(180deg, #2b2720 0%, #1c1a15 100%); box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.12), 0 14px 30px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="4" fill="none" stroke="#e3c06a" stroke-width="2.6"></rect><path d="M8 22 H56 M20 6 V16 M44 6 V16" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round"></path><path d="M27 33 C27 28 37 28 37 33 C37 37 32 37 32 41" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round"></path><circle cx="32" cy="47" r="1.6" fill="#e3c06a"></circle></svg>
+<div style="margin-top: 24px; font-size: 31px; font-weight: 500; line-height: 1.45; color: #ece6d4"><b style="color: #ffffff">소개가 안 이어져</b>, 매달<br>새 고객을 찾아야 하는 분</div>
+<div style="margin-top: 22px; padding: 8px 20px; border-radius: 999px; background: #e3c06a; font-size: 22px; font-weight: 800; color: #161511">만날 사람 없음</div>
+</div><div class="pop03" style="animation-delay: 3.55s; height: 440px; box-sizing: border-box; border: 1.5px solid #a3843d; border-radius: 28px; background: linear-gradient(180deg, #2b2720 0%, #1c1a15 100%); box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.12), 0 14px 30px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 34 V14 a3 3 0 0 1 6 0 V30 M26 30 V10 a3 3 0 0 1 6 0 V30 M32 30 V12 a3 3 0 0 1 6 0 V30 M38 30 V17 a3 3 0 0 1 6 0 V40 C44 52 37 58 30 58 C22 58 17 53 13 45 L9 37 a3 3 0 0 1 5 -3 L20 41" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 38 L36 50 M36 38 L24 50" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round"></path></svg>
+<div style="margin-top: 24px; font-size: 31px; font-weight: 500; line-height: 1.45; color: #ece6d4">이직 없이 <b style="color: #ffffff">실력·구조를</b><br><b style="color: #ffffff">성장</b>시키고 싶은 분</div>
+<div style="margin-top: 22px; padding: 8px 20px; border-radius: 999px; background: #e3c06a; font-size: 22px; font-weight: 800; color: #161511">회사는 상품 교육 뿐</div>
+</div><div class="pop03" style="animation-delay: 3.80s; height: 440px; box-sizing: border-box; border: 1.5px solid #a3843d; border-radius: 28px; background: linear-gradient(180deg, #2b2720 0%, #1c1a15 100%); box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.12), 0 14px 30px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 20px; text-align: center">
+<svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 56 H18 V46 H28 V36 H38 V26 H48 V16 H58" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linejoin="round"></path><path d="M34 22 L54 6 M46 6 H54 V14" fill="none" stroke="#e3c06a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="margin-top: 24px; font-size: 31px; font-weight: 500; line-height: 1.45; color: #ece6d4">지인 영업 스트레스 없이,<br><b style="color: #ffffff">‘진짜 실력’</b>으로<br>승부 보고 싶은 분</div>
+<div style="margin-top: 22px; padding: 8px 20px; border-radius: 999px; background: #e3c06a; font-size: 22px; font-weight: 800; color: #161511">보험 판매 말고 종합컨설팅</div>
+</div>
+</div>
+</div>
+</div></section>
+<section class="cut" id="cut-new-04"><div style="width: 1000px; height: 1580px; background: #252211; display: flex; justify-content: center; font-family: 'Noto Sans KR', sans-serif">
+<div style="position: relative; width: 1000px; height: 1580px; box-sizing: border-box; overflow: hidden; background: linear-gradient(180deg, #252211 0%, #252211 62%, #2c2814 74%, #4a4220 88%, #6e622d 100%); display: flex; flex-direction: column; align-items: center; padding-top: 78px; color: #ffffff">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1000px; height: 1580px; pointer-events: none; overflow: hidden">
+<span class="ff" style="position: absolute; left: 967px; top: 633px; width: 4px; height: 4px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 8px 2px rgba(255, 214, 110, 0.7); --dx: -29px; animation-duration: 4s; animation-delay: -2.37s"></span>
+<span class="ff" style="position: absolute; left: 408px; top: 1125px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: -22px; animation-duration: 4s; animation-delay: -2.9s"></span>
+<span class="ff" style="position: absolute; left: 475px; top: 68px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: 9px; animation-duration: 4s; animation-delay: -1.82s"></span>
+<span class="ff" style="position: absolute; left: 128px; top: 215px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 1px; animation-duration: 2s; animation-delay: -1.68s"></span>
+<span class="ff" style="position: absolute; left: 662px; top: 923px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 19px; animation-duration: 4s; animation-delay: -0.23s"></span>
+<span class="ff" style="position: absolute; left: 623px; top: 795px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -19px; animation-duration: 2s; animation-delay: -2.48s"></span>
+<span class="ff" style="position: absolute; left: 391px; top: 1198px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 6px; animation-duration: 4s; animation-delay: -1.13s"></span>
+<span class="ff" style="position: absolute; left: 606px; top: 215px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: -19px; animation-duration: 2s; animation-delay: -2.87s"></span>
+<span class="ff" style="position: absolute; left: 830px; top: 956px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 11px; animation-duration: 4s; animation-delay: -0.65s"></span>
+<span class="ff" style="position: absolute; left: 566px; top: 702px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 22px; animation-duration: 2s; animation-delay: -2.08s"></span>
+<span class="ff" style="position: absolute; left: 137px; top: 208px; width: 4px; height: 4px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 8px 2px rgba(255, 214, 110, 0.7); --dx: -3px; animation-duration: 4s; animation-delay: -0.16s"></span>
+<span class="ff" style="position: absolute; left: 606px; top: 614px; width: 8px; height: 8px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 16px 4px rgba(255, 214, 110, 0.7); --dx: -9px; animation-duration: 4s; animation-delay: -0.44s"></span>
+<span class="ff" style="position: absolute; left: 575px; top: 664px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: 5px; animation-duration: 4s; animation-delay: -0.87s"></span>
+<span class="ff" style="position: absolute; left: 129px; top: 1309px; width: 4px; height: 4px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 8px 2px rgba(255, 214, 110, 0.7); --dx: 15px; animation-duration: 4s; animation-delay: -3.18s"></span>
+<span class="ff" style="position: absolute; left: 263px; top: 712px; width: 8px; height: 8px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 16px 4px rgba(255, 214, 110, 0.7); --dx: -21px; animation-duration: 2s; animation-delay: -3.67s"></span>
+<span class="ff" style="position: absolute; left: 122px; top: 824px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: -2px; animation-duration: 4s; animation-delay: -3.9s"></span>
+<span class="ff" style="position: absolute; left: 665px; top: 892px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: -29px; animation-duration: 4s; animation-delay: -0.65s"></span>
+<span class="ff" style="position: absolute; left: 723px; top: 66px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: 21px; animation-duration: 4s; animation-delay: -2.96s"></span>
+<span class="ff" style="position: absolute; left: 571px; top: 951px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -25px; animation-duration: 4s; animation-delay: -1.38s"></span>
+<span class="ff" style="position: absolute; left: 522px; top: 435px; width: 4px; height: 4px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 8px 2px rgba(255, 214, 110, 0.7); --dx: -26px; animation-duration: 2s; animation-delay: -1.06s"></span>
+<span class="ff" style="position: absolute; left: 221px; top: 980px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: -17px; animation-duration: 2s; animation-delay: -0.37s"></span>
+<span class="ff" style="position: absolute; left: 561px; top: 1370px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: 14px; animation-duration: 4s; animation-delay: -2.17s"></span>
+<span class="ff" style="position: absolute; left: 279px; top: 244px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: -20px; animation-duration: 4s; animation-delay: -3.6s"></span>
+<span class="ff" style="position: absolute; left: 800px; top: 742px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 27px; animation-duration: 4s; animation-delay: -1.66s"></span>
+<span class="ff" style="position: absolute; left: 936px; top: 1303px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 21px; animation-duration: 2s; animation-delay: -1.65s"></span>
+<span class="ff" style="position: absolute; left: 869px; top: 1349px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -15px; animation-duration: 4s; animation-delay: -2.18s"></span>
+<span class="ff" style="position: absolute; left: 439px; top: 652px; width: 8px; height: 8px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 16px 4px rgba(255, 214, 110, 0.7); --dx: 9px; animation-duration: 4s; animation-delay: -2.2s"></span>
+<span class="ff" style="position: absolute; left: 131px; top: 91px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -22px; animation-duration: 2s; animation-delay: -1.33s"></span>
+<span class="ff" style="position: absolute; left: 766px; top: 921px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: -20px; animation-duration: 4s; animation-delay: -3.81s"></span>
+<span class="ff" style="position: absolute; left: 365px; top: 1191px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 4px; animation-duration: 2s; animation-delay: -0.45s"></span>
+<span class="ff" style="position: absolute; left: 502px; top: 960px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -13px; animation-duration: 4s; animation-delay: -0.02s"></span>
+<span class="ff" style="position: absolute; left: 44px; top: 330px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 25px; animation-duration: 2s; animation-delay: -1.61s"></span>
+<span class="ff" style="position: absolute; left: 50px; top: 394px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -2px; animation-duration: 4s; animation-delay: -2.98s"></span>
+<span class="ff" style="position: absolute; left: 450px; top: 1472px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 0px; animation-duration: 2s; animation-delay: -2.39s"></span>
+<span class="ff" style="position: absolute; left: 757px; top: 1178px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: 3px; animation-duration: 4s; animation-delay: -2.13s"></span>
+<span class="ff" style="position: absolute; left: 940px; top: 216px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: 26px; animation-duration: 4s; animation-delay: -0.25s"></span>
+<span class="ff" style="position: absolute; left: 406px; top: 76px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: -1px; animation-duration: 4s; animation-delay: -2.42s"></span>
+<span class="ff" style="position: absolute; left: 717px; top: 694px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: -8px; animation-duration: 4s; animation-delay: -3.22s"></span>
+<span class="ff" style="position: absolute; left: 972px; top: 738px; width: 5px; height: 5px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 10px 2px rgba(255, 214, 110, 0.7); --dx: -6px; animation-duration: 2s; animation-delay: -0.17s"></span>
+<span class="ff" style="position: absolute; left: 509px; top: 1174px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 4px; animation-duration: 4s; animation-delay: -1.11s"></span>
+<span class="ff" style="position: absolute; left: 413px; top: 484px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 24px; animation-duration: 4s; animation-delay: -0.59s"></span>
+<span class="ff" style="position: absolute; left: 133px; top: 1310px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: -23px; animation-duration: 4s; animation-delay: -1.11s"></span>
+<span class="ff" style="position: absolute; left: 27px; top: 115px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 20px; animation-duration: 4s; animation-delay: -3.4s"></span>
+<span class="ff" style="position: absolute; left: 800px; top: 1194px; width: 9px; height: 9px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 18px 4px rgba(255, 214, 110, 0.7); --dx: 0px; animation-duration: 4s; animation-delay: -0.17s"></span>
+<span class="ff" style="position: absolute; left: 302px; top: 450px; width: 6px; height: 6px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 12px 3px rgba(255, 214, 110, 0.7); --dx: 6px; animation-duration: 4s; animation-delay: -0.59s"></span>
+<span class="ff" style="position: absolute; left: 204px; top: 1082px; width: 7px; height: 7px; border-radius: 50%; background: #ffe9a6; box-shadow: 0 0 14px 3px rgba(255, 214, 110, 0.7); --dx: 9px; animation-duration: 4s; animation-delay: -2.72s"></span>
+</div>
+
+
+<div style="position: relative; font-size: 50px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em">MDRT <span style="color: #f2d34f; font-weight: 900"><span class="cnt" data-n="9">9</span></span>회, COT <span style="color: #f2d34f; font-weight: 900"><span class="cnt" data-n="4">4</span></span>회, TOT <span style="color: #f2d34f; font-weight: 900"><span class="cnt" data-n="2">2</span></span>회</div>
+
+<div class="hl" style="position: relative; margin-top: 30px; padding: 0 42px; height: 98px; line-height: 98px; font-size: 70px; font-weight: 900; letter-spacing: -0.02em"><span class="cnt" data-n="10">10</span>년 연속 억대 소득이</div>
+<div style="position: relative; margin-top: 12px; font-size: 70px; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em">가능했던 비결</div>
+
+<div style="position: relative; margin-top: 46px; width: 594px; height: 188px; box-sizing: border-box; border: 2px solid #c9a978; border-radius: 36px; background: radial-gradient(ellipse at 50% 60%, #4a4945 0%, #2a2a27 55%, #1b1b18 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 2">
+<div style="font-size: 40px; font-weight: 500; line-height: 1.2">TOT 설계사의</div>
+<div style="font-size: 48px; font-weight: 500; line-height: 1.2; letter-spacing: 0.01em">하이엔드 세일즈 비법</div>
+</div>
+
+<div style="position: relative; margin-top: 14px; width: 520px; height: 527px">
+<div style="position: absolute; left: -60px; top: 12px; width: 640px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 102, 0.22), rgba(255, 214, 102, 0) 100%)"></div>
+<div class="crown" style="position: absolute; left: 0; top: 0; width: 660px; height: 667px; transform-origin: 0 0; scale: 0.788">
+<img src="a/13-f45322d313.webp" alt="골드 왕관" style="position: absolute; left: 0; top: 0; width: 660px; height: 667px">
+<svg class="glint" width="73" height="73" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 316px; top: 48px; animation-delay: 0s"><path d="M10 0 L11.2 8.8 L20 10 L11.2 11.2 L10 20 L8.8 11.2 L0 10 L8.8 8.8 Z" fill="#ffffff"></path></svg>
+<svg class="glint" width="54" height="54" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 559px; top: 125px; animation-delay: 1.1s"><path d="M10 0 L11.2 8.8 L20 10 L11.2 11.2 L10 20 L8.8 11.2 L0 10 L8.8 8.8 Z" fill="#ffffff"></path></svg>
+<svg class="glint" width="48" height="48" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 80px; top: 128px; animation-delay: 2.2s"><path d="M10 0 L11.2 8.8 L20 10 L11.2 11.2 L10 20 L8.8 11.2 L0 10 L8.8 8.8 Z" fill="#ffffff"></path></svg>
+<svg class="glint" width="41" height="41" viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; left: 400px; top: 280px; animation-delay: 3.0s"><path d="M10 0 L11.2 8.8 L20 10 L11.2 11.2 L10 20 L8.8 11.2 L0 10 L8.8 8.8 Z" fill="#ffffff"></path></svg>
+</div>
+</div>
+
+<svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true" style="position: relative; display: block; margin-top: 6px"><path d="M2 2 L20 28 L38 2 Z" fill="#b89a3c"></path></svg>
+
+<div style="position: relative; margin-top: 22px; text-align: center; font-weight: 700; letter-spacing: -0.01em">
+<div style="font-size: 76px; line-height: 1.2; color: #f2d34f">12월 9일(수)</div>
+<div style="margin-top: 4px; font-size: 66px; line-height: 1.2; color: #ffffff"><span style="color: #f2d34f">23시까지</span> 신청가능</div>
+</div>
+
+<div style="position: relative; margin-top: 36px; width: 800px; font-size: 29px; line-height: 1.75; color: #d9d3c4">
+<div>* 수강생 케어가 가장 중요한 강의 특성 상, 강사진의 판단에 따라<br>&nbsp;&nbsp;&nbsp;조기 마감될 수 있습니다.</div>
+<div>* 정원 마감 시 별도 공지 없이 종료됩니다.</div>
+</div>
+</div>
+</div></section>
+<section class="cut" id="cut-new-05"><div style="width: 1000px; height: 325px; background: #000000">
+<img src="a/14-ad4232bbae.webp" alt="05 신청 버튼 [기존 유지]" style="display: block; width: 1000px; height: 325px">
+</div></section>
+<section class="cut" id="cut-new-06"><div style="width: 1000px; height: 3750px; background: #000000">
+<img src="a/15-51459aa3b9.webp" alt="06 일정 · 커리큘럼 · 커피챗 [수정]" style="display: block; width: 1000px; height: 3750px">
+</div></section>
+<section class="cut" id="cut-new-08"><div style="width: 1000px; height: 2828px; box-sizing: border-box; overflow: hidden; background: linear-gradient(180deg, #171717 0%, #171717 54%, #241a16 70%, #3d2820 86%, #60402b 100%); font-family: 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; color: #ffffff">
+<div style="box-sizing: border-box; padding-top: 110px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<span aria-hidden="true" style="display: block; width: 50px; height: 5px; background: #fde466"></span>
+<span style="margin-top: 26px; font-size: 27px; font-weight: 500; line-height: 40px; letter-spacing: -0.01em; color: #c4c4c4">TOT 설계사의 하이엔드 세일즈 비법</span>
+<span style="margin-top: 26px; font-size: 96px; font-weight: 900; line-height: 116px; letter-spacing: -0.04em; color: #ffffff">플랜별 <span style="color: #fde466">혜택</span> 소개</span>
+</div>
+<div style="padding: 110px 70px 110px">
+<div style="text-align: center; font-size: 46px; font-weight: 800; letter-spacing: -0.03em">한눈에 보는 플랜 비교</div>
+<div style="margin-top: 44px">
+<div style="box-sizing: border-box; padding: 38px 40px 44px; border-radius: 32px; border: 2px solid rgba(255,255,255,0.4); background: linear-gradient(180deg, #1d1d1d 0%, #1d1d1d 50%, rgba(150,150,150,0.5) 150%)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px"><span style="padding: 5px 18px 6px; border-radius: 999px; background: #bdbdbd; font-size: 20px; font-weight: 800; letter-spacing: 0.04em; color: #1b1b19">BASIC</span><span style="font-size: 46px; font-weight: 900; letter-spacing: -0.03em; color: #ffffff">베이직</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span style="font-size: 26px; font-weight: 700; color: #cfcfcf">총</span><span style="font-size: 76px; font-weight: 900; line-height: 76px; letter-spacing: -0.04em; color: #bdbdbd">2</span><span style="font-size: 30px; font-weight: 800; color: #ffffff">개</span></div>
+</div>
+<div style="margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 28px; font-weight: 700; letter-spacing: -0.03em"><span style="color: #bdbdbd">기본 강의 2개</span></div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">라이브 강의 4회</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">강의 다시보기 <span style="font-size: 19px; font-weight: 400; color: #a9a9a9">3개월</span></span></div>
+</div>
+</div>
+<div style="display: flex; justify-content: center; margin: 18px 0"><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #fde466"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 5 V25 M5 15 H25" stroke="#1b1b19" stroke-width="4.5" stroke-linecap="round"/></svg></span></div>
+<div style="text-align: center; margin: 26px 0 18px; font-size: 62px; font-weight: 900; font-style: italic; line-height: 76px; letter-spacing: -0.03em; color: #ffffff; text-shadow: 0 0 18px #fde466, 0 0 44px #fde466">강사 추천</div>
+<div style="box-sizing: border-box; padding: 38px 40px 44px; border-radius: 32px; border: 3px solid #fde466; background: linear-gradient(180deg, #1d1d1d 0%, #1d1d1d 50%, rgba(253,228,102,0.55) 150%)">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px"><span style="padding: 5px 18px 6px; border-radius: 999px; background: #fde466; font-size: 20px; font-weight: 800; letter-spacing: 0.04em; color: #1b1b19">MASTER</span><span style="font-size: 46px; font-weight: 900; letter-spacing: -0.03em; color: #ffffff">마스터</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span style="font-size: 26px; font-weight: 700; color: #cfcfcf">총</span><span style="font-size: 76px; font-weight: 900; line-height: 76px; letter-spacing: -0.04em; color: #fde466">12</span><span style="font-size: 30px; font-weight: 800; color: #ffffff">개</span></div>
+</div>
+<div style="margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 28px; font-weight: 700; letter-spacing: -0.03em"><span style="color: #cfcfcf">베이직 전부 +</span> <span style="color: #fde466">실전 자료 · 도구 10개</span></div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">보장분석 템플릿 <span style="font-size: 19px; font-weight: 400; color: #a9a9a9">기본 · 고급</span></span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">숨은 보험금 찾기 체크리스트</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">재무 설계 자가진단 테스트</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">한눈에 보는 현금흐름표</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">알릴의무 체크리스트</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">고객 보험 한눈 조회 <span style="font-size: 19px; font-weight: 400; color: #a9a9a9">3개월권</span></span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">홀라이프 컨설팅 바이블</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">단톡방 운영 · 회차별 챌린지</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">보험료 비교 핵심 자료 모음집</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fde466" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">AI 설계사 코칭봇</span></div>
+</div>
+</div>
+<div style="display: flex; justify-content: center; margin: 18px 0"><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #ff6c2c"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 5 V25 M5 15 H25" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/></svg></span></div>
+<div style="box-sizing: border-box; padding: 38px 40px 44px; border-radius: 32px; border: 2px solid rgba(255,255,255,0.4); background: linear-gradient(180deg, #1d1d1d 0%, #1d1d1d 50%, rgba(255,108,44,0.6) 150%)">
+<div style="display: flex; justify-content: center; margin-bottom: 30px"><span class="urg08" style="display: inline-flex; align-items: center; gap: 11px; padding: 10px 27px 12px; border-radius: 999px; background: #ff3b1f; font-size: 34px; font-weight: 900; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap"><span class="blk08" aria-hidden="true" style="display: block; width: 14px; height: 14px; border-radius: 50%; background: #ffffff"></span><span>30명 한정</span><span aria-hidden="true" style="opacity: 0.6">|</span><span>지금</span><span data-live="viewers" style="display: inline-block; min-width: 31px; padding: 3px 10px 5px; border-radius: 6px; background: #171717; text-align: center; color: #fde466; font-weight: 900; font-size: 34px; line-height: 39px">N</span><span>명이 보는 중</span></span></div><div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px"><span style="padding: 5px 18px 6px; border-radius: 999px; background: #ff6c2c; font-size: 20px; font-weight: 800; letter-spacing: 0.04em; color: #ffffff">PREMIUM</span><span style="font-size: 46px; font-weight: 900; letter-spacing: -0.03em; color: #ffffff">프리미엄</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px; white-space: nowrap"><span style="font-size: 26px; font-weight: 700; color: #cfcfcf">총</span><span style="font-size: 76px; font-weight: 900; line-height: 76px; letter-spacing: -0.04em; color: #ff6c2c">19</span><span style="font-size: 30px; font-weight: 800; color: #ffffff">개</span></div>
+</div>
+<div style="margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 28px; font-weight: 700; letter-spacing: -0.03em"><span style="color: #cfcfcf">마스터 전부 +</span> <span style="color: #ff6c2c">코칭 · 현장 지원 6개</span></div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#ff6c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">전문가 1:1 전담 육성 시스템 <span style="font-size: 19px; font-weight: 400; color: #a9a9a9">2회</span></span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#ff6c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">홀라이프 아카데미 <span style="font-size: 19px; font-weight: 400; color: #a9a9a9">1년권</span></span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#ff6c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">소그룹별 커피챗 · 본사 방문</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#ff6c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">재무 · 세무 미팅 조인 지원</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#ff6c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">메타 광고 전자책</span></div><div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 52px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#ff6c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.04em; color: #ffffff">홀라이프 법인•경영컨설팅 전문가 인프라 지원</span></div>
+</div><div style="margin-top: 26px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, 0.18)"><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.03em"><span style="color: #cfcfcf">그리고 프리미엄에만,</span> <span style="color: #ff6c2c">DB 혜택 1개</span></div><img src="a/16-349aa43b13.webp" alt="클로저 DB 50만 P 제공: 홀라이프 단독 제휴 인바운드 DB, 프리미엄 수강생에게 직접 배분합니다. 50만원 상당의 실전 자산." style="display: block; margin: 12px 0 0 2px; width: 776px; height: 358px"></div>
+</div>
+</div>
+</div>
+</div></section>
+<section class="cut" id="cut-new-09"><div style="width: 1000px; height: 5490px; background: #1b1b1b; font-family: 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">
+<div style="padding: 120px 60px 110px; background: linear-gradient(180deg, #60402b 0%, #52352a 28%, #452a23 55%, #35221e 80%, #291b1b 100%); display: flex; flex-direction: column; align-items: center">
+<span style="font-size: 36px; font-weight: 800; letter-spacing: 0.01em; color: #fde466">RECOMMAND</span>
+<span style="margin-top: 8px; font-size: 62px; font-weight: 800; letter-spacing: -0.04em; color: #ffffff">당신에게 딱 맞는 플랜은?</span>
+<div style="margin-top: 90px; display: flex; flex-direction: column; gap: 110px">
+<div style="display: flex; align-items: center; justify-content: center">
+<div class="inl09" style="animation-delay: 0.30s; box-sizing: border-box; width: 470px; padding: 30px 20px 34px; border-radius: 34px; background: #ffffff; text-align: center; font-size: 29px; font-weight: 500; line-height: 44px; letter-spacing: -0.04em; color: #1b1b19">강사의 노하우만,<br>실속으로 <b style='font-weight: 900'>빠르게 습득</b>할래요!</div>
+<span class="ln09" aria-hidden="true" style="animation-delay: 0.75s; display: block; width: 60px; height: 2px; background: #ffffff"></span>
+<div class="pop09" style="animation-delay: 1.00s; position: relative"><span style="display: block; box-sizing: border-box; width: 270px; padding: 14px 0 20px; border-radius: 999px; background: #ffffff; border: 5px solid #bdbdbd; text-align: center; font-size: 48px; font-weight: 900; letter-spacing: -0.03em; color: #1b1b19">베이직</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center">
+<div class="inl09" style="animation-delay: 1.00s; box-sizing: border-box; width: 470px; padding: 30px 20px 34px; border-radius: 34px; background: #ffffff; text-align: center; font-size: 29px; font-weight: 500; line-height: 44px; letter-spacing: -0.04em; color: #1b1b19">전 세계 0.1% TOT 설계사의<br><b style='font-weight: 900'>피드백 기반으로 탄탄</b>하게<br>기반을 다지고 싶으신 분</div>
+<span class="ln09" aria-hidden="true" style="animation-delay: 1.45s; display: block; width: 60px; height: 2px; background: #ffffff"></span>
+<div class="pop09" style="animation-delay: 1.70s; position: relative"><span style="position: absolute; left: 0; right: 0; top: -52px; text-align: center; font-size: 32px; font-weight: 900; font-style: italic; letter-spacing: -0.03em; color: #fde466; white-space: nowrap">강력 추천 플랜</span><span class="glow09" style="display: block; box-sizing: border-box; width: 270px; padding: 14px 0 20px; border-radius: 999px; background: #ffffff; border: 5px solid #fde466; --g: #fde466; text-align: center; font-size: 48px; font-weight: 900; letter-spacing: -0.03em; color: #1b1b19">마스터</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center">
+<div class="inl09" style="animation-delay: 1.70s; box-sizing: border-box; width: 470px; padding: 30px 20px 34px; border-radius: 34px; background: #ffffff; text-align: center; font-size: 29px; font-weight: 500; line-height: 44px; letter-spacing: -0.04em; color: #1b1b19">홀라이프 전문가들과 함께<br><b style='font-weight: 900'>나에게 딱 맞는 1:1코칭</b>부터<br><b style='font-weight: 900'>미팅 조인</b>까지 경험하실 분</div>
+<span class="ln09" aria-hidden="true" style="animation-delay: 2.15s; display: block; width: 60px; height: 2px; background: #ffffff"></span>
+<div class="pop09" style="animation-delay: 2.40s; position: relative"><span style="position: absolute; left: 0; right: 0; top: -52px; text-align: center; font-size: 32px; font-weight: 900; font-style: italic; letter-spacing: -0.03em; color: #ff6c2c; white-space: nowrap">소수정예 플랜</span><span class="glow09" style="display: block; box-sizing: border-box; width: 270px; padding: 14px 0 20px; border-radius: 999px; background: #ffffff; border: 5px solid #ff6c2c; --g: #ff6c2c; text-align: center; font-size: 48px; font-weight: 900; letter-spacing: -0.03em; color: #1b1b19">프리미엄</span></div>
+</div>
+</div>
+</div>
+<img src="a/17-0e72101757.webp" alt="1,2,3기 수강생들의 쏟아지는 성과 후기!" style="display: block; width: 1000px; height: 464px">
+<div style="padding: 30px 20px 40px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px"><span class="slam09" style="--r: -2deg; animation-delay: 2.40s; padding: 15px 34px 18px; border-radius: 37px; background: #ffffff; border: 4px solid #ffe369; box-shadow: 0 0 22px rgba(255, 227, 105, 0.7); font-size: 46px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap">수강료는 <b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">한 번의 상담으로 다 회수</b>했습니다</span><span class="slam09" style="--r: 3deg; animation-delay: 2.68s; padding: 12px 28px 15px; border-radius: 30px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 38px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">총 4건 체결</b>합니다 !!</span><span class="slam09" style="--r: -3deg; animation-delay: 2.96s; padding: 12px 27px 14px; border-radius: 29px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 36px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap">월납150 <b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">일시납 2억</b></span><span class="slam09" style="--r: 2deg; animation-delay: 3.24s; padding: 12px 27px 14px; border-radius: 29px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 36px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap">10만원 요청하신거 <b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">23만원으로</b> 가입</span><span class="slam09" style="--r: -2deg; animation-delay: 3.52s; padding: 11px 26px 14px; border-radius: 27px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 34px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">암환자분 계약</b>했어요 :)</span><span class="slam09" style="--r: -1deg; animation-delay: 3.80s; padding: 12px 28px 15px; border-radius: 30px; background: #ffffff; border: 4px solid #ffe369; box-shadow: 0 0 22px rgba(255, 227, 105, 0.7); font-size: 38px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap">종신 월납 20 제안후 <b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">40으로 증액</b></span><span class="slam09" style="--r: 3deg; animation-delay: 4.08s; padding: 12px 27px 14px; border-radius: 29px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 36px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap">그 걱정이 <b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">싹 해소</b>가 되는거 같아요</span><span class="slam09" style="--r: -3deg; animation-delay: 4.36s; padding: 11px 26px 14px; border-radius: 27px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 34px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">보험료가 커져도</b> 하시더라구요</span><span class="slam09" style="--r: 2deg; animation-delay: 4.64s; padding: 12px 27px 14px; border-radius: 29px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 36px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">신청하길 잘 했다</b>고 느낍니다.</span><span class="slam09" style="--r: -2deg; animation-delay: 4.92s; padding: 10px 24px 13px; border-radius: 26px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 32px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">배움 비용이 아깝지 않은</b></span><span class="slam09" style="--r: 3deg; animation-delay: 5.20s; padding: 11px 26px 14px; border-radius: 27px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 34px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">종합 자산관리사</b>로 소개하고</span><span class="slam09" style="--r: -2deg; animation-delay: 5.48s; padding: 11px 26px 14px; border-radius: 27px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 34px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap">1주차 강의만 듣고도 <b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">넘 만족만족</b></span><span class="slam09" style="--r: 2deg; animation-delay: 5.76s; padding: 10px 24px 13px; border-radius: 26px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 32px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">8만원으로</b> 줄이던걸</span><span class="slam09" style="--r: -3deg; animation-delay: 6.04s; padding: 10px 24px 13px; border-radius: 26px; background: #ffffff; border: 4px solid #d9d9d9; font-size: 32px; font-weight: 500; letter-spacing: -0.04em; color: #1b1b19; white-space: nowrap"><b style="font-weight: 900; background: linear-gradient(180deg, rgba(255, 226, 77, 0) 52%, #ffe24d 52%)">매우 만족</b>스럽습니다</span></div>
+<div style="height: 70px"></div>
+<div role="img" aria-label="수강생 후기 카카오톡 캡처 모음 (기존 배열)" style="position: relative; width: 1000px; height: 2850px; margin: 0 -20px"><div class="bang09 s09" aria-hidden="true" style="animation-delay: 6.62s; position: absolute; left: 95px; top: 15px; width: 450px; height: 422px; background-position: -95px -2090px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 6.78s; position: absolute; left: 545px; top: 35px; width: 355px; height: 505px; background-position: -545px -2110px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 6.94s; position: absolute; left: 920px; top: 525px; width: 80px; height: 635px; background-position: -920px -2600px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 7.10s; position: absolute; left: 360px; top: 525px; width: 555px; height: 632px; background-position: -360px -2600px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 7.26s; position: absolute; left: 0px; top: 685px; width: 370px; height: 295px; background-position: -0px -2760px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 7.42s; position: absolute; left: 110px; top: 1120px; width: 450px; height: 550px; background-position: -110px -3195px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 7.58s; position: absolute; left: 555px; top: 1173px; width: 327px; height: 364px; background-position: -555px -3248px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 7.74s; position: absolute; left: 447px; top: 1580px; width: 451px; height: 560px; background-position: -447px -3655px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 7.90s; position: absolute; left: 100px; top: 1725px; width: 460px; height: 690px; background-position: -100px -3800px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 8.06s; position: absolute; left: 370px; top: 2303px; width: 527px; height: 188px; background-position: -370px -4378px"></div><div class="bang09 s09" aria-hidden="true" style="animation-delay: 8.22s; position: absolute; left: 128px; top: 2455px; width: 634px; height: 375px; background-position: -128px -4530px"></div></div>
+</div>
+</div></section>
+<section class="cut" id="cut-new-09b"><div style="width: 1000px; height: 5141px; background: #000000; overflow: hidden">
+<img src="a/03-e24c68eccc.webp" alt="09 플랜 추천 · 후기 · 4기 혜택 · Q&A [기존 유지]" style="display: block; width: 1000px; height: 10040px; margin-top: -4899px">
+</div></section>
+<section class="cut" id="cut-new-10"><div style="position: relative; width: 1000px; height: 2589px; overflow: hidden; background: #191919; font-family: 'Gowun Dodum', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif">
+<img src="a/18-680cf3b4fb.webp" alt="" style="position: absolute; left: 0; top: 0; width: 1000px; height: 2589px">
+<div style="position: absolute; left: 97px; top: 428px; width: 804px; height: 1790px; box-sizing: border-box; padding: 0 30px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<img class="l10" src="a/19-ecff62c969.webp" alt="" style="display: block; margin-top: -150px; width: 320px; height: 343px; animation-delay: 0s">
+<p class="l10" style="animation-delay: 0.25s; margin: 26px 0 0; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; white-space: nowrap; color: #222320; font-weight: 400; padding: 4px 40px 6px; border-radius: 24px; background: #fce87a">To. 4기를 함께하실 설계사님께</p>
+<p class="l10" style="animation-delay: 0.70s; margin: 50px 0 0; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; white-space: nowrap; color: #222320; ">세 번의 강의를 진행하는 동안,<br>영업 인생이 바뀐 수강생분들을 만났습니다.</p>
+<p class="l10" style="animation-delay: 1.15s; margin: 50px 0 0; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; white-space: nowrap; color: #222320; ">이 일을 그만둘까 고민하던 분이<br>다시 고객 앞에 서는 모습을,<br>자기만의 방식을 발견하는 모습을<br>곁에서 지켜봤습니다.</p>
+<p class="l10" style="animation-delay: 1.60s; margin: 50px 0 0; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; white-space: nowrap; color: #222320; "><span style="font-weight: 400">그 변화 하나하나가</span><br>어떤 실적보다 <span style="padding: 2px 10px 4px; border-radius: 10px; background: #fce87a; font-weight: 400">오래 마음에 남았습니다.</span></p>
+<div class="l10" aria-hidden="true" style="animation-delay: 2.05s; margin-top: 90px; width: 156px; height: 3px; background: #c3b39a"></div>
+<p class="l10" style="animation-delay: 2.50s; margin: 80px 0 0; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; white-space: nowrap; color: #222320; ">그리고 이번이,</p>
+<p class="l10" style="animation-delay: 2.95s; margin: 20px 0 0; font-size: 70px; font-weight: 400; line-height: 100px; letter-spacing: -0.04em; white-space: nowrap; color: #222320">제 <span class="h10">마지막 강의</span>입니다.</p>
+<p class="l10" style="animation-delay: 3.40s; margin: 50px 0 0; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; white-space: nowrap; color: #222320; ">마지막인 만큼,<br>제가 아는 것을 <span style="font-weight: 400">남김없이</span> 전하겠습니다.</p>
+<p class="l10" style="animation-delay: 3.85s; margin: 90px 0 0; align-self: flex-end; text-align: right; font-size: 34px; font-weight: 400; line-height: 60px; letter-spacing: -0.03em; color: #222320">4기에서 뵙겠습니다.<img src="a/20-97dd2c6814.webp" alt="김나영 드림" style="display: block; margin: 6px -8px 0 auto; width: 336px; height: 96px"></p>
+</div>
+</div></section>
+<section class="cut" id="cut-new-11"><div style="position: relative; width: 1000px; height: 4316px; overflow: hidden; background: #1d1d1b">
+<img src="a/04-1f6cc7ddd6.webp" alt="11 클로징 · 저작권 (기존 컷)" style="display: block; width: 1000px; height: 4316px">
+<div aria-hidden="true" style="position: absolute; left: 330px; top: 105px; width: 370px; height: 65px; background: #1d1d1b"><div class="pop11" style="animation-delay: 0.2s"><div class="s11" style="width: 370px; height: 65px; background-position: -330px -105px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 210px; top: 176px; width: 580px; height: 112px; background: #1d1d1b"><div class="slam11" style="animation-delay: 0.6s"><div class="s11" style="width: 580px; height: 112px; background-position: -210px -176px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 310px; top: 322px; width: 380px; height: 354px; background: #1d1d1b"><div class="pop11" style="animation-delay: 1.0s"><div class="s11 bob11" style="width: 380px; height: 354px; background-position: -310px -322px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 250px; top: 690px; width: 500px; height: 52px; background: #1d1d1b"><div class="pop11" style="animation-delay: 1.3s"><div class="s11" style="width: 500px; height: 52px; background-position: -250px -690px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 180px; top: 1250px; width: 640px; height: 602px; background: #1d1d1b"><div class="pop11" style="animation-delay: 2.0s"><div class="s11 bob11" style="width: 640px; height: 602px; background-position: -180px -1250px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 180px; top: 1852px; width: 640px; height: 594px; background: #1d1d1b"><div class="pop11" style="animation-delay: 2.6s"><div class="s11 bob11 d2" style="width: 640px; height: 594px; background-position: -180px -1852px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 180px; top: 2446px; width: 640px; height: 612px; background: #1d1d1b"><div class="pop11" style="animation-delay: 3.2s"><div class="s11 bob11 d3" style="width: 640px; height: 612px; background-position: -180px -2446px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 160px; top: 3096px; width: 680px; height: 198px; background: #1d1d1b"><div class="pop11" style="animation-delay: 4.2s"><div class="s11" style="width: 680px; height: 198px; background-position: -160px -3096px"></div></div></div>
+</div></section>
+</div></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
+  function fit(){var w=Math.min(document.documentElement.clientWidth,720),k=w/1000;stage.style.zoom=k;}
+  fit();window.addEventListener('resize',fit);
+  var END=new Date('2026-12-10T00:00:00+09:00').getTime(),TOAST=[['1분 전','김O아','님이 얼리버드 혜택을 살펴보는 중이에요'],['방금 전','이O준','님이 마스터 플랜을 신청했어요'],['방금 전','박O영','님이 프리미엄 플랜을 신청했어요']],ti=-1;
+  function setv(k,v){document.querySelectorAll('[data-v="'+k+'"]').forEach(function(e){if(e.textContent!==v)e.textContent=v;});}
+  function p2(n){return String(n).padStart(2,'0');}
+  function tick(){var t=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor(t/86400);t-=d*86400;var h=Math.floor(t/3600);t-=h*3600;var m=Math.floor(t/60);setv('d',p2(d));setv('h',p2(h));setv('m',p2(m));setv('s',p2(t-m*60));}
+  function toast(){ti=(ti+1)%3;var c=TOAST[ti],box=document.querySelector('[data-live="toast"]');if(!box)return;var kids=[].slice.call(box.children);
+    kids.forEach(function(k){k.style.transition='opacity .35s, transform .35s';k.style.opacity=0;k.style.transform='translateY(-14px)';});
+    setTimeout(function(){setv('tt',c[0]);setv('tn',c[1]);setv('tm',c[2]);kids.forEach(function(k){k.style.transition='none';k.style.transform='translateY(14px)';});box.offsetHeight;kids.forEach(function(k){k.style.transition='opacity .35s, transform .35s';k.style.opacity=1;k.style.transform='none';});},ti===0&&!toast.started?0:360);toast.started=1;}
+  tick();setInterval(tick,1000);toast();setInterval(toast,3200);
+
+  function check(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    document.querySelectorAll('.cut').forEach(function(c){var r=c.getBoundingClientRect();if(r.top<vh&&r.bottom>0)count(c);});
+  }
+  window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
+  setTimeout(check,200);setInterval(check,1500);
+  function count(sec){
+    if(sec.dataset.counted)return;sec.dataset.counted=1;
+    sec.querySelectorAll('.cnt').forEach(function(el){
+      var n=+el.dataset.n,t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(step);})(t0);
+    });
+  }
+})();
+</script>
+</body>
+</html>
