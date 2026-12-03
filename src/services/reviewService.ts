@@ -55,14 +55,15 @@ export const reviewService = {
     return setCache(key, data as ReviewWithCourse[])
   },
 
-  async getByCourse(courseId: number, page = 1, perPage = 4) {
+  // extraCourseIds: 같은 강의의 이전 기수 등, 이 강의 상세에 후기를 함께 보여줄 강의(courses.review_course_ids)
+  async getByCourse(courseId: number, page = 1, perPage = 4, extraCourseIds: number[] = []) {
     const from = (page - 1) * perPage
     const to = from + perPage - 1
 
     const { data, error, count } = await supabase
       .from('reviews')
       .select(REVIEW_PUBLIC_COLUMNS, { count: 'exact' })
-      .eq('course_id', courseId)
+      .in('course_id', [courseId, ...extraCourseIds])
       .eq('is_published', true)
       // 1~2점(is_low_rating=true) 후기는 후순위로, 그 외에는 최신 날짜순으로 정렬 (/reviews 와 동일)
       .order('is_low_rating', { ascending: true })
@@ -73,11 +74,11 @@ export const reviewService = {
     return { data: data as Review[], count: count ?? 0 }
   },
 
-  async getCourseStats(courseId: number) {
+  async getCourseStats(courseId: number, extraCourseIds: number[] = []) {
     const { data, error } = await supabase
       .from('reviews')
       .select('rating')
-      .eq('course_id', courseId)
+      .in('course_id', [courseId, ...extraCourseIds])
       .eq('is_published', true)
     if (error) throw error
     const ratings = (data as { rating: number }[]) || []

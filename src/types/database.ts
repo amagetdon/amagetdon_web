@@ -208,6 +208,7 @@ export interface Course {
   discount_end: string | null
   landing_category_ids: number[] | null
   related_course_ids: number[] | null
+  review_course_ids?: number[] | null
   sort_order: number
   landing_category_id: number | null
   refund_policy: string | null

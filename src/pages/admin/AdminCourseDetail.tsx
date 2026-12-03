@@ -698,6 +698,8 @@ export default function AdminCourseDetail() {
         discount_end: editing.discount_end ?? null,
         landing_category_ids: (editing.landing_category_ids as number[]) ?? [],
         related_course_ids: (editing.related_course_ids as number[]) ?? [],
+        // 후기 함께 보여줄 강의 — 칸이 DB 에 생기기 전(undefined)에는 보내지 않는다
+        ...(editing.review_course_ids !== undefined ? { review_course_ids: (editing.review_course_ids as number[] | null) ?? [] } : {}),
         sort_order: editing.sort_order ?? 0,
         description: editing.description ?? null,
         landing_category_id: ((editing.landing_category_ids as number[]) ?? [])[0] ?? null,
@@ -1350,6 +1352,31 @@ export default function AdminCourseDetail() {
                 </div>
               )}
             </div>
+
+            {/* 후기 함께 보여주기 (이전 기수 등) */}
+            {editing.review_course_ids !== undefined && (
+            <div className="mt-6 pt-5 border-t border-gray-100">
+              <h3 className="text-sm font-bold text-gray-900 mb-1">후기 함께 보여줄 강의</h3>
+              <p className="text-xs text-gray-400 mb-3">같은 강의의 이전 기수를 고르면, 그 강의 후기도 이 강의 상세의 수강 후기에 함께 나옵니다(평점·개수 포함).</p>
+              <div className="flex flex-wrap gap-2 p-3 border border-gray-200 rounded-xl bg-gray-50 max-h-[200px] overflow-y-auto">
+                {allCourses.map((c) => {
+                  const ids = (editing.review_course_ids as number[] | null) || []
+                  const checked = ids.includes(c.id)
+                  return (
+                    <label key={c.id} className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border transition-colors ${
+                      checked ? 'bg-[#2ED573] text-white border-[#2ED573]' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
+                    }`}>
+                      <input type="checkbox" checked={checked} onChange={(e) => {
+                        const next = e.target.checked ? [...ids, c.id] : ids.filter((i) => i !== c.id)
+                        setEditing({ ...editing, review_course_ids: next })
+                      }} className="hidden" />
+                      {c.title}
+                    </label>
+                  )
+                })}
+              </div>
+            </div>
+            )}
 
             {/* 환불규정 */}
             <RefundPolicyEditor

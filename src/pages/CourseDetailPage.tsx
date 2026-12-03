@@ -1160,7 +1160,7 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
       {course.reviews_enabled !== false && (
         <section className="w-full bg-gray-50 py-16">
           <div className="max-w-[1200px] mx-auto px-5">
-            <CourseReviewSection courseId={course.id} courseName={course.title} />
+            <CourseReviewSection courseId={course.id} courseName={course.title} extraCourseIds={course.review_course_ids} />
           </div>
         </section>
       )}
