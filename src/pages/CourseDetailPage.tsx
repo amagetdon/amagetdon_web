@@ -892,6 +892,8 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
                       <Suspense fallback={<div className="bg-gray-100 min-h-[600px] animate-pulse" />}>
                         <StaticLandingEmbed src={STATIC_LANDINGS[staticSlug].src} title={course.title}
                           applyHrefs={STATIC_LANDINGS[staticSlug].applyHrefs} planCards={STATIC_LANDINGS[staticSlug].planCards}
+                          applySelectors={STATIC_LANDINGS[staticSlug].applySelectors} countSelector={STATIC_LANDINGS[staticSlug].countSelector}
+                          count={applicantCount}
                           onApply={(i) => { if (i != null && i >= 0 && plans[i]) setPickedPlanId(plans[i].id); applyFromImage() }} />
                       </Suspense>
                     </div>
