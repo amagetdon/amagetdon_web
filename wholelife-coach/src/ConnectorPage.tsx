@@ -221,6 +221,34 @@ export default function ConnectorPage() {
           <pre className="whitespace-pre-wrap text-xs bg-slate-50 border border-slate-200 rounded-lg p-4 text-slate-700">{START_PROMPT}</pre>
           <button onClick={() => copy(START_PROMPT, '양식을')} className="absolute top-2 right-2 px-3 py-1 rounded-md bg-white border border-slate-300 text-xs font-bold">복사</button>
         </div>
+
+        <h3 className="mt-8 font-bold text-brand-dark">사용 예시 (실제 화면)</h3>
+        <p className="mt-1 text-xs text-slate-500">실제 고객 자료로 돌린 화면입니다. 고객 이름 등 개인정보는 가렸습니다.</p>
+        <ol className="mt-4 space-y-6">
+          <Step n={1}>
+            새 채팅에 <B>보장분석 PDF</B>를 첨부하고, 위 양식을 채워 보냅니다.
+            <Shot src="/guide/use-1-start.png" alt="PDF 첨부와 시작 양식" boxes={[[81.5, 0.5, 15.5, 19], [35.4, 23.3, 61, 32.5]]} />
+          </Step>
+          <Step n={2}>
+            처음 쓸 때는 도구마다 한 번씩 사용 허락을 묻습니다(3~4번). 매번 묻지 않도록 <B>항상 허용</B>을 누르세요.
+            <Shot src="/guide/use-2-allow.png" alt="도구 사용 허락 창" boxes={[[57, 57, 15.2, 16]]} />
+          </Step>
+          <Step n={3}>
+            몇 분 뒤 PDF 확인 문단부터 ① 종합 소견 ~ ⑤ 실전 상담 화법까지 리포트 전문이 채팅에 나옵니다. 주요 보장은 홀라이프 기준과 표로 비교해 줍니다.
+            <Shot src="/guide/use-3-report.png" alt="리포트 중 주요 보장 비교표" />
+          </Step>
+          <Step n={4}>
+            같은 채팅에서 이어서 물어보면 됩니다. 예: 고객 반응에 어떻게 답할지, 화법을 더 부드럽게, 클로징 다시.
+            <Shot src="/guide/use-4-followup.png" alt="이어서 질문하고 답 받기" boxes={[[16, 3.5, 82, 18.5]]} />
+          </Step>
+          <Step n={5}>
+            고객에게 줄 자료가 필요하면 <B>“고객에게 줄 제안서 PDF로 만들어 주세요”</B>라고 요청하세요. 상담 화법·내부 메모를 뺀 고객용 제안서를 만들어 줍니다. 아래는 실제로 만든 제안서 예시입니다.
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <Shot src="/guide/use-pdf-1.png" alt="고객용 제안서 1쪽 — 종합 소견" />
+              <Shot src="/guide/use-pdf-2.png" alt="고객용 제안서 3쪽 — 보장 진단" />
+            </div>
+          </Step>
+        </ol>
       </section>
 
       <section className="bg-brand-soft rounded-2xl p-6 text-sm text-slate-700 leading-relaxed space-y-2">
