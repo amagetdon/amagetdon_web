@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import toast from 'react-hot-toast'
 import { supabase } from './supabase'
 import { SITE_NAME } from './config'
-import CoachPage, { DESCRIPTION } from './CoachPage'
+import ConnectorPage, { DESCRIPTION } from './ConnectorPage'
 
 // 카카오 — 아마겟돈 클래스와 같은 동의항목(콘솔에 등록된 항목만, 다르면 KOE205)
 const KAKAO_SCOPES = 'account_email profile_nickname profile_image name gender age_range phone_number birthyear birthday'
@@ -59,7 +59,7 @@ export default function App() {
           <button onClick={logout} className="text-xs text-slate-500 hover:text-slate-800">로그아웃</button>
         </div>
       </header>
-      <CoachPage onAuthExpired={logout} />
+      <ConnectorPage />
     </div>
   )
 }
