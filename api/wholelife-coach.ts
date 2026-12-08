@@ -32,8 +32,15 @@ const KEYS = {
   knowledge: ['wholelife/판단기준', 'wholelife/컨설팅_바이블', 'wholelife/화법집'],
 }
 
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
+// 화면은 별도 사이트(WHOLELIFE 코칭봇, 저장소 amagetdon/wholelife-coach)에 있고 이 함수만 여기서 돈다(키가 이 프로젝트에 있음).
+// 그 사이트 주소(정식·미리보기·로컬 개발)에서만 브라우저가 부를 수 있게 CORS 를 연다.
+const ALLOWED_ORIGIN = /^(https:\/\/wholelife-coach(-[a-z0-9-]+)?\.vercel\.app|https:\/\/([a-z0-9-]+\.)?amag-class\.com|http:\/\/localhost:\d+)$/
+function corsFor(request: Request): Record<string, string> {
+  const origin = request.headers.get('origin') || ''
+  return ALLOWED_ORIGIN.test(origin)
+    ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'authorization, content-type', 'access-control-max-age': '600', vary: 'origin' }
+    : {}
+}
 
 // 시스템 프롬프트 — 같은 서버 인스턴스 안에서 10분 재사용(바이트가 같아야 캐시가 맞는다)
 let promptCache: { at: number; blocks: Anthropic.Beta.BetaTextBlockParam[] } | null = null
@@ -83,6 +90,10 @@ function costUsd(model: ModelKey, u: { input_tokens: number; output_tokens: numb
 }
 
 export default async function handler(request: Request): Promise<Response> {
+  const cors = corsFor(request)
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...cors } })
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   if (request.method !== 'POST') return json({ error: 'POST only' }, 405)
   const userToken = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '')
   if (!userToken) return json({ error: '로그인이 필요합니다.' }, 401)
@@ -208,5 +219,5 @@ export default async function handler(request: Request): Promise<Response> {
     },
   })
 
-  return new Response(stream, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' } })
+  return new Response(stream, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', ...cors } })
 }

@@ -35,7 +35,6 @@ const SignUpPage = lazy(() => import('./pages/SignUpPage'))
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'))
 const MyPage = lazy(() => import('./pages/MyPage'))
 const MyClassroomPage = lazy(() => import('./pages/MyClassroomPage'))
-const WholelifeCoachPage = lazy(() => import('./pages/WholelifeCoachPage'))
 const OnboardingPage = lazy(() => import('./pages/OnboardingPage'))
 const EbookDetailPage = lazy(() => import('./pages/EbookDetailPage'))
 const EbookReaderPage = lazy(() => import('./pages/EbookReaderPage'))
@@ -290,7 +289,6 @@ function App() {
                 <Route path="/reset-password" element={<ResetPasswordPage />} />
                 <Route path="/mypage" element={<ProtectedRoute><MyPage /></ProtectedRoute>} />
                 <Route path="/my-classroom" element={<ProtectedRoute><MyClassroomPage /></ProtectedRoute>} />
-                <Route path="/wholelife" element={<ProtectedRoute><WholelifeCoachPage /></ProtectedRoute>} />
                 <Route path="/onboarding" element={<OnboardingPage />} />
                 <Route path="/my-ebooks/:id/read" element={<ProtectedRoute><EbookReaderPage /></ProtectedRoute>} />
                 <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
