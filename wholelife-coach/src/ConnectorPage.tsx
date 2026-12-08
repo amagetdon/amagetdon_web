@@ -213,20 +213,17 @@ export default function ConnectorPage() {
       </section>
 
       <section className="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 className="font-bold text-brand-dark">3단계 · 리포트 만들기</h2>
+        <h2 className="font-bold text-brand-dark">3단계 · 리포트 만들기 (Claude 사용 예시)</h2>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-          새 채팅에 아래 내용을 채워 보내고, 고객의 <B>보장분석 PDF</B>를 함께 첨부하세요. 코칭봇이 ① 종합소견 ~ ⑤ 실전 상담 화법까지 정리합니다. 이어서 “화법을 더 부드럽게”, “클로징 다시” 처럼 질문하면 됩니다.
+          실제 고객 자료로 Claude에서 돌린 화면입니다(고객 이름 등 개인정보는 가렸습니다). ChatGPT도 순서는 같습니다.
         </p>
-        <div className="mt-3 relative">
-          <pre className="whitespace-pre-wrap text-xs bg-slate-50 border border-slate-200 rounded-lg p-4 text-slate-700">{START_PROMPT}</pre>
-          <button onClick={() => copy(START_PROMPT, '양식을')} className="absolute top-2 right-2 px-3 py-1 rounded-md bg-white border border-slate-300 text-xs font-bold">복사</button>
-        </div>
-
-        <h3 className="mt-8 font-bold text-brand-dark">사용 예시 (실제 화면)</h3>
-        <p className="mt-1 text-xs text-slate-500">실제 고객 자료로 돌린 화면입니다. 고객 이름 등 개인정보는 가렸습니다.</p>
-        <ol className="mt-4 space-y-6">
+        <ol className="mt-5 space-y-6">
           <Step n={1}>
-            새 채팅에 <B>보장분석 PDF</B>를 첨부하고, 위 양식을 채워 보냅니다.
+            새 채팅에 고객의 <B>보장분석 PDF</B>를 첨부하고, 아래 양식을 복사해 채워 보냅니다.
+            <div className="mt-3 relative">
+              <pre className="whitespace-pre-wrap text-xs bg-slate-50 border border-slate-200 rounded-lg p-4 text-slate-700">{START_PROMPT}</pre>
+              <button onClick={() => copy(START_PROMPT, '양식을')} className="absolute top-2 right-2 px-3 py-1 rounded-md bg-white border border-slate-300 text-xs font-bold">복사</button>
+            </div>
             <Shot src="/guide/use-1-start.png" alt="PDF 첨부와 시작 양식" boxes={[[81.5, 0.5, 15.5, 19], [35.4, 23.3, 61, 32.5]]} />
           </Step>
           <Step n={2}>
