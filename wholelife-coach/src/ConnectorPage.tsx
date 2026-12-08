@@ -143,7 +143,7 @@ export default function ConnectorPage() {
               <Step n={2}>왼쪽 아래 내 이름 → <B>설정(Settings)</B> → <B>커넥터(Connectors)</B> 메뉴로 들어갑니다.</Step>
               <Step n={3}><B>커넥터 추가</B> → <B>사용자 지정 커넥터 추가(Add custom connector)</B>를 누릅니다.</Step>
               <Step n={4}>이름에 <B>WHOLELIFE 코칭봇</B>, URL 칸에 1단계에서 복사한 주소를 붙여 넣고 <B>추가</B>를 누릅니다. (고급 설정·OAuth 칸은 비워 둡니다)</Step>
-              <Step n={5}>새 채팅을 열고 입력창의 <B>+ / 도구</B> 메뉴에서 <B>WHOLELIFE 코칭봇</B>이 켜져 있는지 확인합니다.</Step>
+              <Step n={5}>추가하면 기본으로 켜져 있어 따로 켤 필요가 없습니다. 꺼져 있는지 보려면 새 채팅 입력창 왼쪽 아래 <B>+</B> 버튼 → <B>커넥터</B> 목록에서 <B>WHOLELIFE 코칭봇</B> 스위치를 확인합니다.</Step>
               <Step n={6}>처음 쓸 때 도구 사용 허락을 물으면 <B>항상 허용</B>을 눌러 두면 편합니다.</Step>
             </ol>
           </div>
