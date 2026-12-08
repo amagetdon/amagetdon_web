@@ -34,8 +34,8 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
 // 캡처 + 빨간 표시(상자 좌표는 그림 크기 대비 %: [x, y, 너비, 높이])
 function Shot({ src, alt, boxes = [] }: { src: string; alt: string; boxes?: [number, number, number, number][] }) {
   return (
-    <a href={src} target="_blank" rel="noreferrer" className="mt-3 block relative rounded-lg overflow-hidden border border-slate-200">
-      <img src={src} alt={alt} className="block w-full" loading="lazy" />
+    <a href={src} target="_blank" rel="noreferrer" className="mt-3 relative inline-block max-w-full align-top rounded-lg overflow-hidden border border-slate-200 shadow-sm">
+      <img src={src} alt={alt} className="block max-w-full h-auto" loading="lazy" />
       {boxes.map(([x, y, w, h], i) => (
         <span key={i} className="absolute rounded-md border-[3px] border-rose-500" style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }} />
       ))}
@@ -149,13 +149,29 @@ export default function ConnectorPage() {
         {tab === 'claude' ? (
           <div className="mt-5">
             <p className="text-xs text-slate-500">필요 요금제: Claude Pro 이상(Pro·Max·Team·Enterprise). 연결은 PC 웹(claude.ai)에서 한 번만 하면 됩니다.</p>
-            <ol className="mt-4 space-y-3">
+            <ol className="mt-4 space-y-6">
               <Step n={1}>PC 브라우저에서 <B>claude.ai</B>에 로그인합니다.</Step>
-              <Step n={2}>왼쪽 아래 내 이름 → <B>설정(Settings)</B> → <B>커넥터(Connectors)</B> 메뉴로 들어갑니다.</Step>
-              <Step n={3}><B>커넥터 추가</B> → <B>사용자 지정 커넥터 추가(Add custom connector)</B>를 누릅니다.</Step>
-              <Step n={4}>이름에 <B>WHOLELIFE 코칭봇</B>, URL 칸에 1단계에서 복사한 주소를 붙여 넣고 <B>추가</B>를 누릅니다. (고급 설정·OAuth 칸은 비워 둡니다)</Step>
-              <Step n={5}>추가하면 기본으로 켜져 있어 따로 켤 필요가 없습니다. 꺼져 있는지 보려면 새 채팅 입력창 왼쪽 아래 <B>+</B> 버튼 → <B>커넥터</B> 목록에서 <B>WHOLELIFE 코칭봇</B> 스위치를 확인합니다.</Step>
-              <Step n={6}>처음 쓸 때 도구 사용 허락을 물으면 <B>항상 허용</B>을 눌러 두면 편합니다.</Step>
+              <Step n={2}>
+                왼쪽 메뉴에서 <B>플러그인</B>을 누르고, 오른쪽 위 검은 <B>추가</B> 버튼을 누릅니다.
+                <Shot src="/guide/claude-1-plugins.png" alt="Claude 플러그인 화면" boxes={[[0.8, 86, 32.4, 12.4], [87.2, 29.2, 8.2, 11.2]]} />
+              </Step>
+              <Step n={3}>
+                펼쳐진 메뉴에서 <B>커스텀 커넥터 추가</B>를 누릅니다.
+                <Shot src="/guide/claude-2-add-menu.png" alt="추가 메뉴" boxes={[[61.6, 35.4, 34.8, 12.4]]} />
+              </Step>
+              <Step n={4}>
+                <B>서버 URL</B> 칸에 1단계에서 복사한 내 주소를 그대로 붙여 넣고(끝의 <code>?key=…</code>까지) <B>계속</B>을 누릅니다. 이름은 자동으로 <B>WHOLELIFE 코칭봇</B>이 됩니다.
+                <Shot src="/guide/claude-3-url.png" alt="커스텀 커넥터 추가 입력창" boxes={[[22.6, 37.2, 74.6, 12], [89.2, 82, 8.2, 10.8]]} />
+                <p className="mt-1 text-xs text-slate-500">그림의 주소는 예시입니다(키는 가려져 있음). 반드시 본인 주소를 붙여 넣으세요.</p>
+              </Step>
+              <Step n={5}>
+                <B>플러그인 → 모두 보기(내 플러그인)</B> 목록에 <B>WHOLELIFE 코칭봇</B>(사용자 지정 커넥터)이 보이면 연결된 것입니다.
+                <Shot src="/guide/claude-4-list.png" alt="내 플러그인 목록" boxes={[[1, 86.8, 97, 12.6]]} />
+              </Step>
+              <Step n={6}>
+                새 채팅 입력창 왼쪽 <B>+</B> → <B>플러그인</B> → <B>커넥터</B>에서 <B>WHOLELIFE 코칭봇</B> 스위치가 켜져 있는지 확인합니다(추가하면 기본으로 켜져 있음). 처음 쓸 때 도구 사용 허락을 물으면 <B>항상 허용</B>을 눌러 두면 편합니다.
+                <Shot src="/guide/claude-5-composer.png" alt="채팅 입력창 + 메뉴의 커넥터 목록" boxes={[[2, 27.8, 96, 8.4], [2, 69, 82, 7.8]]} />
+              </Step>
             </ol>
           </div>
         ) : (
@@ -165,11 +181,11 @@ export default function ConnectorPage() {
               <Step n={1}>PC 브라우저에서 <B>chatgpt.com</B>에 로그인합니다.</Step>
               <Step n={2}>
                 화면 맨 왼쪽 세로 아이콘 줄에서 <B>플러그인</B> 아이콘(빨간 표시)을 눌러 <B>플러그인</B> 화면을 엽니다. 오른쪽 위 검은 <B>추가</B> 버튼을 누릅니다.
-                <Shot src="/guide/gpt-1-plugins.jpg" alt="ChatGPT 플러그인 화면" boxes={[[0.5, 19.2, 2.2, 4.2], [73.8, 1.8, 4.6, 4.4]]} />
+                <Shot src="/guide/gpt-1-plugins.png" alt="ChatGPT 플러그인 화면" boxes={[[0.5, 54.5, 3.6, 14], [90.8, 4.4, 8.4, 14.2]]} />
               </Step>
               <Step n={3}>
                 펼쳐진 메뉴에서 <B>사용자 지정 MCP 서버 추가</B>를 누릅니다.
-                <Shot src="/guide/gpt-2-add-menu.jpg" alt="추가 메뉴" boxes={[[66, 16.3, 12, 4]]} />
+                <Shot src="/guide/gpt-2-add-menu.png" alt="추가 메뉴" boxes={[[58.2, 66.5, 38.6, 17]]} />
               </Step>
               <Step n={4}>
                 입력창이 뜨면 아래처럼 채웁니다.
@@ -179,7 +195,7 @@ export default function ConnectorPage() {
                   <li><B>인증</B>: 처음엔 OAuth로 되어 있습니다. 눌러서 <B>인증 없음</B>으로 바꿉니다</li>
                   <li>아래 <B>이해했으며 계속 진행하겠습니다</B>에 체크한 뒤 <B>플러그인으로 생성</B>을 누릅니다</li>
                 </ul>
-                <Shot src="/guide/gpt-3-form.jpg" alt="사용자 지정 MCP 서버 추가 입력창" boxes={[[35.2, 28, 29.6, 4.8], [35.2, 47.5, 29.6, 4.8], [35.2, 56.2, 29.6, 4.9], [35.4, 69.5, 29.4, 12.2], [56.5, 82.8, 8.3, 5]]} />
+                <Shot src="/guide/gpt-3-form.png" alt="사용자 지정 MCP 서버 추가 입력창" boxes={[[2.4, 22, 95, 6.4], [2.4, 46.6, 95, 6.2], [2.4, 57.8, 95, 6.2], [2.4, 74.2, 95, 16], [70.8, 91.4, 26.8, 6.4]]} />
                 <p className="mt-1 text-xs text-slate-500">그림의 주소는 예시입니다(키는 가려져 있음). 반드시 본인 주소를 붙여 넣으세요.</p>
               </Step>
               <Step n={5}>
