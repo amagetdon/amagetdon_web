@@ -3,7 +3,7 @@ import toast from 'react-hot-toast'
 import { supabase } from './supabase'
 import { MCP_URL, SITE_NAME } from './config'
 
-// WHOLELIFE 코칭봇(김나영 4기 수강생 혜택) — 로그인 뒤 화면
+// WHOLELIFE 코칭봇(김나영 1~4기 수강생 혜택) — 로그인 뒤 화면
 // 개인 커넥터 주소 발급 + Claude / ChatGPT 연결 안내 + 사용법·주의.
 // 리포트는 수강생 본인의 Claude·ChatGPT 가 쓴다. 이 사이트와 커넥터 서버는 고객 자료를 저장하지 않는다.
 
@@ -77,7 +77,7 @@ export default function ConnectorPage() {
     setBusy(false)
     const r = data as unknown as { ok: boolean; key?: string; reason?: string } | null
     if (error || !r?.ok || !r.key) {
-      toast.error(r?.reason === 'not_enrolled' ? '4기 수강 정보가 확인되지 않습니다.' : '주소를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.')
+      toast.error(r?.reason === 'not_enrolled' ? '아마겟돈 클래스 수강권과 같은 계정이 아닙니다. 카카오톡 채널로 요청해 주세요.' : '주소를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.')
       return
     }
     setUrl(`${MCP_URL}?key=${r.key}`)
@@ -89,11 +89,16 @@ export default function ConnectorPage() {
   if (!status.allowed) {
     return (
       <main className="max-w-3xl mx-auto px-4 py-16 text-center">
-        <p className="text-lg font-bold text-brand-dark">이용 대상이 아닙니다</p>
+        <p className="text-lg font-bold text-brand-dark">아마겟돈 클래스 수강권과 동일한 계정이 아니예요!</p>
         <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-          {SITE_NAME}은 김나영 강사 4기 수강생 전용입니다.<br />
-          아마겟돈 클래스에서 수강 신청한 계정(카카오/구글)으로 로그인했는지 확인해 주세요.
+          {SITE_NAME}은 김나영 강사 1~4기 수강생 전용입니다.<br />
+          아마겟돈 클래스에서 수강 신청한 계정(카카오/구글)으로 로그인했는지 먼저 확인해 주세요.<br />
+          그래도 안 되면 아래 카카오톡 채널로 <B>이름·연락처·수강 기수</B>를 보내 이용 요청해 주세요.
         </p>
+        <a href="http://pf.kakao.com/_zPMPn" target="_blank" rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#FEE500] px-5 py-3 text-sm font-bold text-[#191919] hover:brightness-95">
+          카카오톡 채널로 이용 요청하기
+        </a>
       </main>
     )
   }

@@ -42,7 +42,7 @@ export default function App() {
             <button onClick={() => login('kakao')} className="w-full py-3 rounded-xl bg-[#FEE500] text-[#191919] font-bold">카카오로 로그인</button>
             <button onClick={() => login('google')} className="w-full py-3 rounded-xl border border-slate-300 font-bold text-slate-700">구글로 로그인</button>
           </div>
-          <p className="mt-5 text-xs text-slate-500 leading-relaxed">김나영 강사 4기 수강생 전용입니다.<br />아마겟돈 클래스에서 수강 신청한 계정으로 로그인해 주세요.</p>
+          <p className="mt-5 text-xs text-slate-500 leading-relaxed">김나영 강사 1~4기 수강생 전용입니다.<br />아마겟돈 클래스에서 수강 신청한 계정으로 로그인해 주세요.</p>
         </div>
       </div>
     )
