@@ -31,6 +31,17 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
     </li>
   )
 }
+// 캡처 + 빨간 표시(상자 좌표는 그림 크기 대비 %: [x, y, 너비, 높이])
+function Shot({ src, alt, boxes = [] }: { src: string; alt: string; boxes?: [number, number, number, number][] }) {
+  return (
+    <a href={src} target="_blank" rel="noreferrer" className="mt-3 block relative rounded-lg overflow-hidden border border-slate-200">
+      <img src={src} alt={alt} className="block w-full" loading="lazy" />
+      {boxes.map(([x, y, w, h], i) => (
+        <span key={i} className="absolute rounded-md border-[3px] border-rose-500" style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }} />
+      ))}
+    </a>
+  )
+}
 const B = ({ children }: { children: React.ReactNode }) => <b className="text-slate-900">{children}</b>
 
 async function copy(text: string, label: string) {
@@ -150,12 +161,31 @@ export default function ConnectorPage() {
         ) : (
           <div className="mt-5">
             <p className="text-xs text-slate-500">필요 요금제: ChatGPT Business 이상(Business·Enterprise·Edu). 연결은 PC 웹(chatgpt.com)에서 합니다. 회사 워크스페이스라면 관리자가 사용자 지정 커넥터를 허용해 두어야 합니다.</p>
-            <ol className="mt-4 space-y-3">
+            <ol className="mt-4 space-y-6">
               <Step n={1}>PC 브라우저에서 <B>chatgpt.com</B>에 로그인합니다.</Step>
-              <Step n={2}>왼쪽 아래 내 이름 → <B>설정</B> → <B>앱 및 커넥터(Apps & Connectors)</B>로 들어갑니다.</Step>
-              <Step n={3}><B>만들기(Create)</B> 또는 <B>+ 사용자 지정 MCP 서버 추가</B>를 누릅니다. (메뉴가 안 보이면 같은 화면 아래 <B>고급 설정 → 개발자 모드</B>를 켭니다)</Step>
-              <Step n={4}>이름에 <B>WHOLELIFE 코칭봇</B>, MCP 서버 URL에 1단계 주소를 붙여 넣고, 인증은 <B>없음(No authentication)</B>을 고른 뒤 만듭니다.</Step>
-              <Step n={5}>새 채팅에서 입력창 <B>+</B> → 커넥터(또는 개발자 모드) 목록에서 <B>WHOLELIFE 코칭봇</B>을 켭니다.</Step>
+              <Step n={2}>
+                화면 맨 왼쪽 세로 아이콘 줄에서 <B>플러그인</B> 아이콘(빨간 표시)을 눌러 <B>플러그인</B> 화면을 엽니다. 오른쪽 위 검은 <B>추가</B> 버튼을 누릅니다.
+                <Shot src="/guide/gpt-1-plugins.jpg" alt="ChatGPT 플러그인 화면" boxes={[[0.5, 19.2, 2.2, 4.2], [73.8, 1.8, 4.6, 4.4]]} />
+              </Step>
+              <Step n={3}>
+                펼쳐진 메뉴에서 <B>사용자 지정 MCP 서버 추가</B>를 누릅니다.
+                <Shot src="/guide/gpt-2-add-menu.jpg" alt="추가 메뉴" boxes={[[66, 16.3, 12, 4]]} />
+              </Step>
+              <Step n={4}>
+                입력창이 뜨면 아래처럼 채웁니다.
+                <ul className="mt-2 space-y-1 list-disc pl-5">
+                  <li><B>이름</B>: WHOLELIFE 코칭봇</li>
+                  <li><B>연결</B>: <B>서버 URL</B>이 선택된 상태에서 1단계에서 복사한 내 주소를 그대로 붙여 넣기(끝의 <code>?key=…</code>까지)</li>
+                  <li><B>인증</B>: 처음엔 OAuth로 되어 있습니다. 눌러서 <B>인증 없음</B>으로 바꿉니다</li>
+                  <li>아래 <B>이해했으며 계속 진행하겠습니다</B>에 체크한 뒤 <B>플러그인으로 생성</B>을 누릅니다</li>
+                </ul>
+                <Shot src="/guide/gpt-3-form.jpg" alt="사용자 지정 MCP 서버 추가 입력창" boxes={[[35.2, 28, 29.6, 4.8], [35.2, 47.5, 29.6, 4.8], [35.2, 56.2, 29.6, 4.9], [35.4, 69.5, 29.4, 12.2], [56.5, 82.8, 8.3, 5]]} />
+                <p className="mt-1 text-xs text-slate-500">그림의 주소는 예시입니다(키는 가려져 있음). 반드시 본인 주소를 붙여 넣으세요.</p>
+              </Step>
+              <Step n={5}>
+                새 채팅 입력창 왼쪽 <B>+</B> 버튼을 누르면 목록 아래쪽에 <B>WHOLELIFE 코칭봇</B>이 보입니다. 눌러서 켠 뒤 3단계 양식과 PDF를 보내면 됩니다. 도구 사용 허락을 물으면 허용합니다.
+                <Shot src="/guide/gpt-4-composer.png" alt="채팅 입력창 + 메뉴" boxes={[[1.6, 3, 6, 10]]} />
+              </Step>
             </ol>
           </div>
         )}
