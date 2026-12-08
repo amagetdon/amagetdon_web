@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #3e6fb5;
+  --color-brand-dark: #1f3a5f;
+  --color-brand-soft: #eaf1fa;
+}
+
+html { font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
