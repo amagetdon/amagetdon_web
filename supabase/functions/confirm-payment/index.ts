@@ -25,10 +25,21 @@ type CouponRow = {
   discount_type: 'fixed' | 'percent'
   discount_value: number
   max_discount: number | null
+  course_discounts?: Record<string, number> | null
+}
+// 강의별 할인액 쿠폰 { "강의id": 원 } — 비어 있으면 null (src/lib/coupon.ts 와 같은 규칙)
+function courseDiscountMap(cp: { course_discounts?: Record<string, number> | null } | null): Record<string, number> | null {
+  const m = cp?.course_discounts
+  return m && typeof m === 'object' && Object.keys(m).length > 0 ? m : null
 }
 // 쿠폰 할인액 (CourseDetailPage·purchase_with_points 와 같은 계산)
-function couponDiscount(price: number, cp: CouponRow | null): number {
+function couponDiscount(price: number, cp: CouponRow | null, courseId: number | null): number {
   if (!cp || price < (cp.min_purchase ?? 0)) return 0
+  const map = courseDiscountMap(cp)
+  if (map) {
+    const v = courseId != null ? Number(map[String(courseId)] ?? 0) : 0
+    return Math.max(0, Math.min(v, price))
+  }
   if (cp.discount_type === 'percent') {
     return Math.min(Math.floor(price * cp.discount_value / 100), cp.max_discount || Infinity, price)
   }
@@ -370,9 +381,12 @@ Deno.serve(async (req: Request) => {
           .limit(1).maybeSingle()
         const { data: cp } = await supabase
           .from('coupons')
-          .select('id, is_published, expires_at, use_days, applies_to, course_id, ebook_id, min_purchase, discount_type, discount_value, max_discount')
+          .select('id, is_published, expires_at, use_days, applies_to, course_id, ebook_id, min_purchase, discount_type, discount_value, max_discount, course_discounts')
           .eq('id', couponId).maybeSingle()
-        const kindOk = cp && (cp.applies_to === 'all'
+        const cdMap = courseDiscountMap(cp)
+        const kindOk = cp && (cdMap
+          ? cp.applies_to === 'course' && courseId != null && cdMap[String(courseId)] != null
+          : cp.applies_to === 'all'
           || (cp.applies_to === 'course' && courseId != null && (cp.course_id == null || cp.course_id === courseId))
           || (cp.applies_to === 'ebook' && ebookId != null && (cp.ebook_id == null || cp.ebook_id === ebookId)))
         const notExpired = cp && (!cp.expires_at || new Date(cp.expires_at).getTime() >= Date.now())
@@ -385,12 +399,12 @@ Deno.serve(async (req: Request) => {
         couponClaimId = cl.id as number
       }
       const candidates = [listPrice, ...(graceSalePrice != null ? [graceSalePrice] : [])]
-      const ok = candidates.some((p) => p > 0 && amount === p - couponDiscount(p, couponRow))
+      const ok = candidates.some((p) => p > 0 && amount === p - couponDiscount(p, couponRow, courseId))
       if (!ok) {
         return json({ error: '결제 금액이 상품 가격과 일치하지 않습니다. 결제는 진행되지 않았습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.' }, 400)
       }
       // 저장용 정가: 실제 결제 금액에 맞는 후보
-      listPrice = candidates.find((p) => p > 0 && amount === p - couponDiscount(p, couponRow)) ?? listPrice
+      listPrice = candidates.find((p) => p > 0 && amount === p - couponDiscount(p, couponRow, courseId)) ?? listPrice
     }
 
     // 동일 사용자 + 동일 상품 중복 구매 차단
