@@ -10,6 +10,18 @@ import { couponService } from '../../services/couponService'
 import { supabase } from '../../lib/supabase'
 import CustomEventOverrideEditor from '../../components/admin/CustomEventOverrideEditor'
 import type { Coupon } from '../../types'
+import { courseDiscountMap, couponValueLabel } from '../../lib/coupon'
+
+// 강의별 할인액 편집값 → 저장값 (빈 칸·0원 줄은 버림, 남는 게 없으면 null)
+function cleanCourseDiscounts(v: unknown): Record<string, number> | null {
+  if (!v || typeof v !== 'object') return null
+  const out: Record<string, number> = {}
+  for (const [k, n] of Object.entries(v as Record<string, unknown>)) {
+    const id = Number(k), amt = Math.floor(Number(n))
+    if (Number.isInteger(id) && id > 0 && amt > 0) out[String(id)] = amt
+  }
+  return Object.keys(out).length > 0 ? out : null
+}
 
 interface ProductLite { id: number; title: string }
 
@@ -21,7 +33,7 @@ function couponSampleVars(c: Coupon): Array<{ name: string; code: string; sample
     : c.use_days
     ? `발급 후 ${c.use_days}일`
     : '무기한'
-  const value = c.discount_type === 'percent' ? `${c.discount_value}%` : `${c.discount_value.toLocaleString()}원`
+  const value = couponValueLabel(c)
   return [
     { name: '쿠폰명', code: 'coupon_name', sample: c.title },
     { name: '쿠폰명', code: 'TITLE', sample: c.title },
@@ -70,12 +82,13 @@ export default function AdminCoupons() {
       toast.error('제목과 쿠폰 코드는 필수입니다.')
       return
     }
+    const courseDiscounts = editing.applies_to === 'course' ? cleanCourseDiscounts(editing.course_discounts) : null
     try {
       setSaving(true)
       if (editing.id) {
         const { id, created_at, _expiryMode, ...updates } = editing
         void created_at; void _expiryMode
-        await couponService.update(id as number, updates as Partial<Coupon>)
+        await couponService.update(id as number, { ...updates, course_discounts: courseDiscounts, ...(courseDiscounts ? { course_id: null } : {}) } as Partial<Coupon>)
         toast.success('쿠폰이 수정되었습니다.')
       } else {
         await couponService.create({
@@ -95,7 +108,8 @@ export default function AdminCoupons() {
           expires_at: (editing.expires_at as string) || null,
           is_published: editing.is_published !== false,
           applies_to: ((editing.applies_to as 'all' | 'course' | 'ebook') || 'all'),
-          course_id: editing.applies_to === 'course' && editing.course_id ? Number(editing.course_id) : null,
+          course_id: editing.applies_to === 'course' && editing.course_id && !courseDiscounts ? Number(editing.course_id) : null,
+          course_discounts: courseDiscounts,
           ebook_id: editing.applies_to === 'ebook' && editing.ebook_id ? Number(editing.ebook_id) : null,
           redirect_url: ((editing.redirect_url as string) || '').trim() || null,
         })
@@ -125,6 +139,10 @@ export default function AdminCoupons() {
   const scopeLabel = (c: Coupon): string => {
     if (c.applies_to === 'all') return ''
     if (c.applies_to === 'course') {
+      const map = courseDiscountMap(c)
+      if (map) {
+        return '강의별: ' + Object.entries(map).map(([id, amt]) => `${courses.find((cs) => cs.id === Number(id))?.title ?? `#${id}`} -${Number(amt).toLocaleString()}원`).join(' / ')
+      }
       if (!c.course_id) return '강의 전체'
       const target = courses.find((cs) => cs.id === c.course_id)
       return `강의: ${target?.title ?? `#${c.course_id}`}`
@@ -218,7 +236,7 @@ export default function AdminCoupons() {
                       </div>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className="font-bold text-gray-900">{c.discount_type === 'percent' ? `${c.discount_value}%` : `${c.discount_value.toLocaleString()}원`}</span>
+                      <span className="font-bold text-gray-900">{courseDiscountMap(c) ? couponValueLabel(c) : c.discount_type === 'percent' ? `${c.discount_value}%` : `${c.discount_value.toLocaleString()}원`}</span>
                       {c.discount_type === 'percent' && c.max_discount && (
                         <p className="text-[10px] text-gray-400">최대 {c.max_discount.toLocaleString()}원</p>
                       )}
@@ -344,13 +362,40 @@ export default function AdminCoupons() {
                   전자책
                 </button>
               </div>
-              {editing.applies_to === 'course' && (
+              {editing.applies_to === 'course' && !editing.course_discounts && (
                 <select value={(editing.course_id as number | null) ?? ''} onChange={(e) => setEditing({ ...editing, course_id: e.target.value ? Number(e.target.value) : null })}
                   className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#2ED573] focus:ring-2 focus:ring-[#2ED573]/10 transition-all bg-white">
                   <option value="">전체 강의에 적용</option>
                   {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
                 </select>
               )}
+              {editing.applies_to === 'course' && (() => {
+                const rows = Object.entries((editing.course_discounts as Record<string, number> | null) ?? {})
+                const setRows = (next: Array<[string, number]>) =>
+                  setEditing({ ...editing, course_id: null, course_discounts: next.length > 0 ? Object.fromEntries(next) : null })
+                return (
+                  <div className="mt-3 rounded-xl border border-gray-200 p-3">
+                    <p className="text-sm font-bold mb-1">강의별 할인액 <span className="font-normal text-gray-400">(선택)</span></p>
+                    <p className="text-xs text-gray-400 mb-2">쿠폰 한 장을 여러 강의에 다른 금액으로 쓸 때. 넣으면 아래 강의에만 쓸 수 있고, 위 할인 금액 대신 강의마다 적은 금액만큼 할인됩니다.</p>
+                    {rows.map(([cid, amt], i) => (
+                      <div key={i} className="flex gap-2 mb-2">
+                        <select value={cid} onChange={(e) => { const next = [...rows]; next[i] = [e.target.value, amt]; setRows(next) }}
+                          className="flex-1 min-w-0 border border-gray-300 rounded-lg px-2 py-2 text-sm bg-white">
+                          <option value="">강의 선택</option>
+                          {courses.map((c) => <option key={c.id} value={String(c.id)}>{c.title}</option>)}
+                        </select>
+                        <input type="number" min={0} value={amt || ''} placeholder="할인액(원)"
+                          onChange={(e) => { const next = [...rows]; next[i] = [cid, Number(e.target.value) || 0]; setRows(next) }}
+                          className="w-36 border border-gray-300 rounded-lg px-2 py-2 text-sm" />
+                        <button type="button" onClick={() => setRows(rows.filter((_, j) => j !== i))}
+                          className="px-2 text-gray-400 hover:text-red-500 cursor-pointer"><i className="ti ti-x" /></button>
+                      </div>
+                    ))}
+                    <button type="button" disabled={rows.some(([k]) => k === '')} onClick={() => setRows([...rows, ['', 0]])}
+                      className="text-xs font-bold text-[#2ED573] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">+ 강의 추가</button>
+                  </div>
+                )
+              })()}
               {editing.applies_to === 'ebook' && (
                 <select value={(editing.ebook_id as number | null) ?? ''} onChange={(e) => setEditing({ ...editing, ebook_id: e.target.value ? Number(e.target.value) : null })}
                   className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#2ED573] focus:ring-2 focus:ring-[#2ED573]/10 transition-all bg-white">

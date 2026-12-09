@@ -1,10 +1,13 @@
 import type { Coupon } from '../types'
+import { courseDiscountMap, couponDiscountFor, couponValueLabel } from '../lib/coupon'
 
 interface CouponSelectorProps {
   coupons: Coupon[]
   selected: Coupon | null
   onSelect: (coupon: Coupon | null) => void
   price: number
+  /** 강의 결제일 때 강의 id (강의별 할인액 쿠폰 계산용) */
+  courseId?: number | null
 }
 
 function getDaysLeft(expiresAt: string | null): string {
@@ -18,7 +21,7 @@ function getDaysLeft(expiresAt: string | null): string {
   return `~${new Date(expiresAt).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })}`
 }
 
-export default function CouponSelector({ coupons, selected, onSelect, price }: CouponSelectorProps) {
+export default function CouponSelector({ coupons, selected, onSelect, price, courseId }: CouponSelectorProps) {
   if (coupons.length === 0 || price <= 0) return null
 
   return (
@@ -46,9 +49,7 @@ export default function CouponSelector({ coupons, selected, onSelect, price }: C
         {coupons.map((c) => {
           const isSelected = selected?.id === c.id
           const meetsMin = price >= (c.min_purchase || 0)
-          const discount = c.discount_type === 'percent'
-            ? Math.min(Math.floor(price * c.discount_value / 100), c.max_discount || Infinity, price)
-            : Math.min(c.discount_value, price)
+          const discount = couponDiscountFor(c, price, courseId)
           const daysLeft = getDaysLeft(c.expires_at)
 
           return (
@@ -77,7 +78,7 @@ export default function CouponSelector({ coupons, selected, onSelect, price }: C
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="text-sm font-bold text-gray-900">
-                        {c.discount_type === 'percent' ? `${c.discount_value}%` : `${c.discount_value.toLocaleString()}원`}
+                        {courseDiscountMap(c) ? `${discount.toLocaleString()}원` : couponValueLabel(c)}
                       </span>
                       <span className="text-xs text-gray-400 truncate">{c.title.split('\n')[0]}</span>
                     </div>

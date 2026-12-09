@@ -23,6 +23,7 @@ import { isLandingDoc } from '../lib/landingTemplate/guard'
 import { STATIC_LANDINGS, staticLandingSlug, isSecretLanding } from '../lib/staticLandings'
 import { setChromeHidden } from '../lib/chrome'
 import CouponSelector from '../components/CouponSelector'
+import { couponAppliesToCourse, couponDiscountFor } from '../lib/coupon'
 import PlanPicker from '../components/PlanPicker'
 import { planPrice, planSoldOut, type CoursePlanOption } from '../lib/coursePlans'
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk'
@@ -346,15 +347,7 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
     installmentMonths > 0
       ? `월 ${Math.round(won / installmentMonths).toLocaleString()}원`
       : `${won.toLocaleString()}원`
-  const couponDiscount = selectedCoupon && price >= (selectedCoupon.min_purchase || 0)
-    ? selectedCoupon.discount_type === 'percent'
-      ? Math.min(
-          Math.floor(price * selectedCoupon.discount_value / 100),
-          selectedCoupon.max_discount || Infinity,
-          price
-        )
-      : Math.min(selectedCoupon.discount_value, price)
-    : 0
+  const couponDiscount = couponDiscountFor(selectedCoupon, price, course?.id ?? null)
   const finalPrice = Math.max(0, price - couponDiscount)
 
   // content_subcategory(랜딩 카테고리명) 조회 — 대표(landing_category_id) 우선, 없으면 첫 번째.
@@ -1220,14 +1213,11 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
 
                     {/* 쿠폰 선택 — 이 강의에 적용 가능한 쿠폰만 노출 */}
                     <CouponSelector
-                      coupons={myCoupons.filter((c) => {
-                        if (c.applies_to === 'all') return true
-                        if (c.applies_to === 'course') return c.course_id == null || c.course_id === course.id
-                        return false
-                      })}
+                      coupons={myCoupons.filter((c) => couponAppliesToCourse(c, course.id))}
                       selected={selectedCoupon}
                       onSelect={setSelectedCoupon}
                       price={price}
+                      courseId={course.id}
                     />
 
                     {selectedCoupon && <p>할인 적용: <span className="font-bold text-[#2ED573]">-{fmtMonthly(couponDiscount)}</span></p>}

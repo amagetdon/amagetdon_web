@@ -597,6 +597,8 @@ export interface Coupon {
   applies_to: 'all' | 'course' | 'ebook'
   course_id: number | null
   ebook_id: number | null
+  // 강의별 할인액 { "강의id": 원 } — 값이 있으면 그 강의들에만, 강의마다 이 금액만큼 할인 (src/lib/coupon.ts)
+  course_discounts?: Record<string, number> | null
   // 쿠폰 받기 성공 후 이동할 채널 링크(빈 값이면 이동 없음)
   redirect_url: string | null
   created_at: string

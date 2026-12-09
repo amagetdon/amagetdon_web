@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 import { imgUrl } from '../lib/image'
 import { rememberPostLogin } from '../lib/postLogin'
 import type { Coupon } from '../types'
+import { courseDiscountMap } from '../lib/coupon'
 
 function CouponBanner() {
   const { user } = useAuth()
@@ -105,13 +106,15 @@ function CouponBanner() {
                 <div className="flex items-baseline gap-0.5">
                   <span className="text-4xl max-sm:text-3xl font-black tracking-tight"
                     style={{ color: coupon.banner_text_color || '#171717' }}>
-                    {coupon.discount_type === 'percent'
+                    {courseDiscountMap(coupon)
+                      ? `최대 ${Math.max(...Object.values(courseDiscountMap(coupon) ?? {}).map(Number)).toLocaleString()}`
+                      : coupon.discount_type === 'percent'
                       ? coupon.discount_value
                       : coupon.discount_value.toLocaleString()}
                   </span>
                   <span className="text-lg max-sm:text-base font-bold opacity-70"
                     style={{ color: coupon.banner_text_color || '#171717' }}>
-                    {coupon.discount_type === 'percent' ? '%' : '원'}
+                    {!courseDiscountMap(coupon) && coupon.discount_type === 'percent' ? '%' : '원'}
                   </span>
                 </div>
 
