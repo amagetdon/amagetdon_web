@@ -69,6 +69,8 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     applyHrefs: ['#'],
     planCards: '#cut-00 .c0_eb-rise',
     applySelectors: '#cut-04 img[src$="e50a07f21f67.webp"]', // 중간 '강의 신청하기' 버튼 그림
+    // 프리미엄 플랜 '○명 보는 중' — 그림 속 N 자리에 얹은 칸(index.html cut-09)을 신청자 수로 채운다
+    countSelector: '[data-live="viewers"]',
   },
   // 최형기 AI 병원 홈페이지 블로그 무료특강(12/18 19:30, 움직이는 HTML) — 강의 42. 신청 버튼은 a[href="#apply"]
   'choi-ai-blog-3': {
