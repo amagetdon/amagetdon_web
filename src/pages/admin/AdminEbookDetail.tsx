@@ -388,6 +388,8 @@ export default function AdminEbookDetail() {
         duration_days: editing.duration_days ?? 0,
         is_published: editing.is_published !== false,
         is_on_sale: editing.is_on_sale !== false,
+        is_unlisted: editing.is_unlisted === true,
+        after_purchase_url: ((editing.after_purchase_url as string) || '').trim() || null,
         search_keywords: editing.search_keywords ?? null,
         strengths: ((editing.strengths as string[]) || []).filter((s) => s.trim()),
         features: ((editing.features as string[]) || []).filter((s) => s.trim()),
@@ -668,8 +670,20 @@ export default function AdminEbookDetail() {
                   <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={!!editing.is_hot} onChange={(e) => setEditing({ ...editing, is_hot: e.target.checked })} className="accent-[#2ED573]" /> HOT</label>
                   <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={editing.is_published !== false} onChange={(e) => setEditing({ ...editing, is_published: e.target.checked })} className="accent-[#2ED573]" /> 공개</label>
                   <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={editing.is_on_sale !== false} onChange={(e) => setEditing({ ...editing, is_on_sale: e.target.checked })} className="accent-[#2ED573]" /> 판매 중</label>
+                  <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={editing.is_unlisted === true} onChange={(e) => setEditing({ ...editing, is_unlisted: e.target.checked })} className="accent-[#2ED573]" /> 목록에 숨기기(주소로만 접근)</label>
                 </div>
-                <p className="text-xs text-gray-400 mt-1">판매 중지 시 결제 버튼이 비활성화됩니다.</p>
+                <p className="text-xs text-gray-400 mt-1">판매 중지 시 결제 버튼이 비활성화됩니다. 목록에 숨기면 메인·전자책 목록·검색에 안 나오고, 상세 주소로는 계속 받을 수 있습니다.</p>
+              </div>
+              <div className="w-full">
+                <label className="text-sm font-bold block mb-1">받은 뒤 오픈채팅 링크</label>
+                <input
+                  type="url"
+                  value={(editing.after_purchase_url as string) || ''}
+                  onChange={(e) => setEditing({ ...editing, after_purchase_url: e.target.value })}
+                  placeholder="https://open.kakao.com/o/..."
+                  className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#2ED573] focus:ring-2 focus:ring-[#2ED573]/10 transition-all"
+                />
+                <p className="text-xs text-gray-400 mt-1">무료로 받기·구매 직후 '오픈채팅 입장하기' 창을 띄우고, 상세·내 전자책에도 입장 버튼을 보여 줍니다. 비워두면 표시되지 않습니다.</p>
               </div>
             </div>
 

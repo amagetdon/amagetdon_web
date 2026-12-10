@@ -66,6 +66,7 @@ interface EbookPurchase {
     title: string
     thumbnail_url: string | null
     has_file: boolean
+    after_purchase_url?: string | null
     instructor: { id: number; name: string } | null
   } | null
 }
@@ -552,6 +553,12 @@ function MyClassroomPage() {
             >
               {!ebook.has_file ? 'PDF 준비중' : expired ? '열람 기간 만료' : '읽기'}
             </button>
+            {ebook.after_purchase_url && (
+              <a href={ebook.after_purchase_url} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-white border border-[#2ED573] text-[#1a9e55] text-sm font-bold no-underline hover:bg-emerald-50">
+                <i className="ti ti-message-circle" /> 오픈채팅방 입장
+              </a>
+            )}
           </div>
         </div>
       </div>

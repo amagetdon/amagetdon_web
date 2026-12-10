@@ -101,7 +101,7 @@ export default function AdminEbooks() {
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-medium">{eb.title}{eb.is_hot && <span className="ml-2 text-xs bg-[#2ED573] text-white px-1.5 py-0.5 rounded">HOT</span>}</td>
+                    <td className="px-4 py-3 font-medium">{eb.title}{eb.is_hot && <span className="ml-2 text-xs bg-[#2ED573] text-white px-1.5 py-0.5 rounded">HOT</span>}{eb.is_unlisted && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 align-middle">목록 숨김</span>}</td>
                     <td className="px-4 py-3 text-gray-500">{eb.instructor?.name || '-'}</td>
                     <td className="px-4 py-3 text-center text-gray-500">{eb.is_free ? '무료' : eb.sale_price ? `${eb.sale_price.toLocaleString()}원` : '-'}</td>
                     <td className="px-4 py-3 text-center text-gray-700 text-xs">
