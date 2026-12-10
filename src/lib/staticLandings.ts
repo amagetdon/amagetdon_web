@@ -60,6 +60,16 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     applySelectors: '#cut-main .pulse01, #cut-main .pulse01 + div, #cut-new-05', // + div = 버튼 위 반짝임 막
     countSelector: '[data-live="viewers"]',
   },
+  // 민태훈(민로로) AI 블로그 수익화 2기 유료 상세(움직이는 HTML) — 마스터·프리미엄 플랜을 한 강의에서 고른다.
+  // 첫 화면 가격 카드 두 개(마스터·프리미엄)는 그 플랜을 골라 신청, '지금 얼리버드가로 신청하기'(href="#")는 신청 흐름
+  'minroro-2': {
+    title: '하루 30분, 월 300만원 벌게 해준 민로로의 AI 블로그 수익화 정답지 2기',
+    description: '민로로 AI 블로그 수익화 2기. 12월 17일(목) 저녁 7시 개강 · 4주. 마스터·프리미엄 플랜.',
+    src: '/lp-assets/minroro-2/index.html',
+    applyHrefs: ['#'],
+    planCards: '#cut-00 .c0_eb-rise',
+    applySelectors: '#cut-04 img[src$="e50a07f21f67.webp"]', // 중간 '강의 신청하기' 버튼 그림
+  },
   // 최형기 AI 병원 홈페이지 블로그 무료특강(12/18 19:30, 움직이는 HTML) — 강의 42. 신청 버튼은 a[href="#apply"]
   'choi-ai-blog-3': {
     title: 'AI 병원 홈페이지 블로그로 월 300 벌기',
