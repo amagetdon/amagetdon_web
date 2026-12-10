@@ -337,12 +337,13 @@ Deno.serve(async (req: Request) => {
     } else if (itemType === 'ebook') {
       const { data: ebook } = await supabase
         .from('ebooks')
-        .select('title, original_price, sale_price, discount_start, discount_end, is_free, duration_days, reward_points, instructor:instructors(name)')
+        .select('title, original_price, sale_price, discount_start, discount_end, is_free, duration_days, reward_points, after_purchase_url, instructor:instructors(name)')
         .eq('id', itemId)
         .maybeSingle()
       if (!ebook) return json({ error: '전자책을 찾을 수 없습니다.' }, 404)
       ebookId = itemId
       title = ebook.title
+      afterPurchaseUrl = ebook.after_purchase_url ?? null
       rewardPoints = ebook.reward_points ?? 0
       isFreeItem = !!ebook.is_free
       {

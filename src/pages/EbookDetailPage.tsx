@@ -23,6 +23,9 @@ import { detectInAppBrowser } from '../lib/inAppBrowser'
 import { usePromoSettings, displaySeats } from '../lib/promoSettings'
 import PromoTopBanner from '../components/PromoTopBanner'
 import { PromoCountdownBlock, SeatsBadge, PriceCard, ACCENT } from '../components/ApplyCardParts'
+import AfterPurchaseLinkModal from '../components/AfterPurchaseLinkModal'
+import { trackOpenChatJoin } from '../lib/tracking'
+import { logOpenChat } from '../lib/openchatLog'
 
 function EbookDetailPage() {
   const { id } = useParams()
@@ -63,6 +66,8 @@ function EbookDetailPage() {
   const [ownershipLoading, setOwnershipLoading] = useState(true)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [purchasing, setPurchasing] = useState(false)
+  // 받은 직후 오픈채팅 안내 창 (ebook.after_purchase_url 이 있을 때)
+  const [afterPurchaseLink, setAfterPurchaseLink] = useState<string | null>(null)
   const [myCoupons, setMyCoupons] = useState<Coupon[]>([])
   const [selectedCoupon, setSelectedCoupon] = useState<Coupon | null>(null)
   const [payMethod, setPayMethod] = useState<'points' | 'toss'>('toss')
@@ -279,6 +284,7 @@ function EbookDetailPage() {
       })
       toast.success('전자책이 등록되었습니다!')
       setOwned(true)
+      if (ebook.after_purchase_url) setAfterPurchaseLink(ebook.after_purchase_url)
       await refreshProfile()
     } catch (err) {
       const message = err instanceof Error ? err.message : '등록에 실패했습니다.'
@@ -360,6 +366,7 @@ function EbookDetailPage() {
       toast.success('전자책을 구매했습니다!')
       setOwned(true)
       setConfirmOpen(false)
+      if (ebook.after_purchase_url) setAfterPurchaseLink(ebook.after_purchase_url)
       setSelectedCoupon(null)
       await refreshProfile()
     } catch (err) {
@@ -471,13 +478,38 @@ function EbookDetailPage() {
     }
 
     if (owned) {
+      const chatUrl = ebook?.after_purchase_url
       return (
-        <button
-          onClick={() => navigate('/my-classroom?tab=ebook')}
-          className="w-full py-4 bg-gray-900 text-white font-bold text-center rounded-xl mt-6 cursor-pointer border-none"
-        >
-          내 강의실로 이동
-        </button>
+        <>
+          <button
+            onClick={() => navigate('/my-classroom?tab=ebook')}
+            className="w-full py-4 bg-gray-900 text-white font-bold text-center rounded-xl mt-6 cursor-pointer border-none"
+          >
+            내 강의실로 이동
+          </button>
+          {ebook && chatUrl && (
+            <a
+              href={chatUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                // 오픈채팅 입장 — 받은 직후 안내 창과 같은 전환·기록 (dedupeKey=url 로 세션당 1회 발화, DB 는 최초 1회)
+                trackOpenChatJoin({
+                  dedupeKey: chatUrl,
+                  contentId: buildContentId('ebook', ebook.id),
+                  contentName: ebook.title,
+                  instructorName: ebook.instructor?.name ?? null,
+                  user: { email: profile?.email, phone: profile?.phone },
+                })
+                logOpenChat(buildContentId('ebook', ebook.id), true)
+              }}
+              className="w-full py-4 bg-[#2ED573] text-white font-bold text-center rounded-xl mt-2 cursor-pointer no-underline flex items-center justify-center gap-1.5 hover:bg-[#25B866] transition-colors"
+            >
+              <i className="ti ti-message-circle text-base" />
+              오픈채팅방 입장하기
+            </a>
+          )}
+        </>
       )
     }
 
@@ -845,6 +877,23 @@ function EbookDetailPage() {
           </div>
         </Dialog>
       </Transition>
+
+      {/* 받은 직후 오픈채팅 안내 창 */}
+      {ebook && (
+        <AfterPurchaseLinkModal
+          url={afterPurchaseLink}
+          onClose={() => setAfterPurchaseLink(null)}
+          itemLabel="전자책"
+          title={isFree ? '전자책이 등록됐어요!' : '구매가 완료됐어요!'}
+          tracking={{
+            contentId: buildContentId('ebook', ebook.id),
+            contentName: ebook.title,
+            instructorName: ebook.instructor?.name ?? null,
+            email: profile?.email,
+            phone: profile?.phone,
+          }}
+        />
+      )}
     </>
   )
 }

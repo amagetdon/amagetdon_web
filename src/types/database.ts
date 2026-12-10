@@ -327,6 +327,10 @@ export interface Ebook {
   related_ebook_ids: number[] | null
   sort_order: number
   refund_policy: string | null
+  // true 면 메인·전자책 목록·검색·사이트맵에 안 나오고 상세 주소로만 들어온다
+  is_unlisted?: boolean
+  // 받은(구매) 뒤 안내 링크 — 오픈채팅방 등
+  after_purchase_url?: string | null
   created_at: string
   updated_at: string
 }

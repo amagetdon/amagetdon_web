@@ -4,7 +4,7 @@ import type { EbookWithInstructor } from '../types'
 
 // PDF 주소(file_url)는 공개 조회 권한이 없다 — ebooks 는 select('*') 금지, 이 목록을 쓸 것.
 // 주소가 필요하면 getFileUrl(구매자·관리자만 서버 함수로 받음), 존재 여부는 has_file.
-export const EBOOK_PUBLIC_COLUMNS = 'id, instructor_id, title, thumbnail_url, original_price, sale_price, is_free, is_hot, is_published, duration_days, sort_order, created_at, updated_at, landing_image_url, is_on_sale, search_keywords, strengths, features, seo, reward_points, max_purchases, discount_start, discount_end, related_ebook_ids, open_date, close_date, refund_policy, default_webhooks_seeded, landing_image_urls, landing_image_links, has_file'
+export const EBOOK_PUBLIC_COLUMNS = 'id, instructor_id, title, thumbnail_url, original_price, sale_price, is_free, is_hot, is_published, duration_days, sort_order, created_at, updated_at, landing_image_url, is_on_sale, search_keywords, strengths, features, seo, reward_points, max_purchases, discount_start, discount_end, related_ebook_ids, open_date, close_date, refund_policy, default_webhooks_seeded, landing_image_urls, landing_image_links, has_file, is_unlisted, after_purchase_url'
 
 export const ebookService = {
   // includeUnpublished 는 관리자 목록 전용. 공개 화면은 RLS 의 "관리자 전체 읽기" 정책 때문에 관리자 계정에서
