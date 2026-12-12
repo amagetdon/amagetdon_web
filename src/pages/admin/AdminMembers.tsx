@@ -737,6 +737,47 @@ export default function AdminMembers() {
     }
   }
 
+  // 수강권 이전(12/12) — 계정을 바꾸는 회원에게 구매 행을 지우지 않고 그대로 옮긴다 (RPC admin_transfer_purchase).
+  // 예전엔 '삭제 → 새 계정에 0원 부여'로 옮기다 결제 금액이 매출에서 빠졌다(12/11 강의 157).
+  const [transferTarget, setTransferTarget] = useState<{ id: number; title: string; price: number } | null>(null)
+  const [transferQuery, setTransferQuery] = useState('')
+  const [transferTo, setTransferTo] = useState<MemberWithPurchases | null>(null)
+  const [transferReason, setTransferReason] = useState('')
+  const [transferSaving, setTransferSaving] = useState(false)
+  const openTransfer = (p: { id: number; title: string; price: number }) => {
+    setTransferTarget(p); setTransferQuery(''); setTransferTo(null); setTransferReason('계정 변경 요청')
+  }
+  const transferCandidates = useMemo(() => {
+    const q = transferQuery.trim().toLowerCase()
+    if (q.length < 2) return []
+    const qDigits = q.replace(/[^0-9]/g, '')
+    return members
+      .filter((m) => m.id !== viewing?.id)
+      .filter((m) => (m.email ?? '').toLowerCase().includes(q)
+        || (m.name ?? '').toLowerCase().includes(q)
+        || (qDigits.length >= 4 && (m.phone ?? '').replace(/[^0-9]/g, '').includes(qDigits)))
+      .slice(0, 8)
+  }, [transferQuery, members, viewing?.id])
+  const handleTransfer = async () => {
+    if (!transferTarget || !transferTo || transferSaving) return
+    if (!transferReason.trim()) { toast.error('이전 사유를 입력해주세요.'); return }
+    setTransferSaving(true)
+    try {
+      const { data, error } = await supabase.rpc('admin_transfer_purchase', {
+        p_purchase_id: transferTarget.id, p_to_user: transferTo.id, p_reason: transferReason.trim(),
+      } as never)
+      if (error) throw new Error(error.message)
+      const moved = new Set<number>(((data as { moved_ids?: number[] } | null)?.moved_ids) ?? [transferTarget.id])
+      setPurchases((prev) => prev.filter((p) => !moved.has(p.id)))
+      toast.success(`${transferTo.name || transferTo.email || '회원'} 계정으로 이전했습니다. 결제 금액·기간은 그대로입니다.`)
+      setTransferTarget(null)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '이전에 실패했습니다.')
+    } finally {
+      setTransferSaving(false)
+    }
+  }
+
   const handleDeleteCouponClaim = async (claimId: number) => {
     try {
       const { error } = await supabase.from('coupon_claims').delete().eq('id', claimId)
@@ -1715,6 +1756,14 @@ export default function AdminMembers() {
                                 기간 수정
                               </button>
                             )}
+                            {(p.course_id || p.ebook_id || p.board_instructor_id) && (
+                              <button
+                                onClick={() => openTransfer({ id: p.id, title: p.title, price: p.price })}
+                                className="px-2 py-1 text-[10px] font-medium text-purple-600 bg-purple-50 rounded border-none cursor-pointer hover:bg-purple-100 transition-colors whitespace-nowrap"
+                              >
+                                이전
+                              </button>
+                            )}
                             {p.payment_method === 'toss' && p.payment_key && !p.board_instructor_id && p.price > 0 && (
                               <button
                                 onClick={() => openPartial({ id: p.id, title: p.title, price: p.price })}
@@ -2315,6 +2364,70 @@ export default function AdminMembers() {
         </div>
       </Dialog>
 
+      {/* 수강권 이전 */}
+      <Dialog open={!!transferTarget} onClose={() => { if (!transferSaving) setTransferTarget(null) }} className="relative z-50">
+        <div className="fixed inset-0 bg-black/40" aria-hidden="true" />
+        <div className="fixed inset-0 flex items-center justify-center p-4">
+          <DialogPanel className="bg-white rounded-2xl w-full max-w-md p-6">
+            <DialogTitle className="text-base font-bold text-gray-900 mb-1">수강권 이전</DialogTitle>
+            <p className="text-xs text-gray-500 mb-1 truncate">{transferTarget?.title}</p>
+            <p className="text-xs text-gray-400 mb-4">
+              {viewing?.name || viewing?.email} → 다른 계정으로 옮깁니다. 결제 금액({transferTarget?.price.toLocaleString()}원)·구매일·수강 기간은 그대로이고, 삭제·재부여하지 않아 매출에서 빠지지 않습니다.
+            </p>
+            <label className="block text-xs font-medium text-gray-600 mb-1">받을 회원 (이메일·이름·전화번호)</label>
+            <input
+              value={transferQuery}
+              onChange={(e) => { setTransferQuery(e.target.value); setTransferTo(null) }}
+              placeholder="2글자 이상 입력"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#2ED573]"
+            />
+            {transferTo ? (
+              <div className="mt-2 flex items-center justify-between rounded-lg bg-purple-50 px-3 py-2 text-sm">
+                <span className="truncate"><b>{transferTo.name || '(이름 없음)'}</b> · {transferTo.email} · {transferTo.phone || '-'}</span>
+                <button onClick={() => setTransferTo(null)} className="ml-2 text-xs text-gray-500 bg-transparent border-none cursor-pointer">변경</button>
+              </div>
+            ) : transferQuery.trim().length >= 2 && (
+              <div className="mt-2 max-h-48 overflow-y-auto rounded-lg border border-gray-200">
+                {transferCandidates.length === 0 ? (
+                  <p className="text-xs text-gray-400 text-center py-3">일치하는 회원이 없습니다.</p>
+                ) : transferCandidates.map((m) => (
+                  <button
+                    key={m.id}
+                    onClick={() => setTransferTo(m)}
+                    className="block w-full text-left px-3 py-2 text-xs bg-white hover:bg-gray-50 border-0 border-b border-solid border-gray-100 cursor-pointer"
+                  >
+                    <b>{m.name || '(이름 없음)'}</b> · {m.email} · {m.phone || '-'} · 가입 {formatDate(m.created_at)}
+                  </button>
+                ))}
+              </div>
+            )}
+            <label className="block text-xs font-medium text-gray-600 mt-4 mb-1">사유</label>
+            <input
+              value={transferReason}
+              onChange={(e) => setTransferReason(e.target.value)}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#2ED573]"
+            />
+            <p className="text-[11px] text-gray-400 mt-2">받을 회원이 같은 수강권을 이미 갖고 있으면 이전되지 않습니다. 포인트로 결제한 경우 포인트는 옮겨지지 않습니다.</p>
+            <div className="flex gap-2 mt-5">
+              <button
+                onClick={() => setTransferTarget(null)}
+                disabled={transferSaving}
+                className="flex-1 py-2.5 text-sm text-gray-600 bg-gray-100 rounded-lg border-none cursor-pointer disabled:opacity-50"
+              >
+                취소
+              </button>
+              <button
+                onClick={handleTransfer}
+                disabled={transferSaving || !transferTo}
+                className="flex-1 py-2.5 text-sm font-bold text-white bg-purple-600 rounded-lg border-none cursor-pointer disabled:opacity-50"
+              >
+                {transferSaving ? '이전 중...' : '이전하기'}
+              </button>
+            </div>
+          </DialogPanel>
+        </div>
+      </Dialog>
+
       {/* 구매 삭제 확인 */}
       <ConfirmDialog
         isOpen={!!deleteTargetPurchase}
@@ -2326,7 +2439,7 @@ export default function AdminMembers() {
           const paidWarn = target && target.price > 0
             ? ` ⚠️ 결제 금액 ${target.price.toLocaleString()}원이 매출·구매 이력에서 함께 빠집니다.`
             : ''
-          return `이 구매 내역을 삭제하시겠습니까? 수강권이 회수되며 포인트는 환불되지 않습니다.${paidWarn} 수강 기간만 바꾸려면 삭제하지 말고 '기간 수정'을 사용하세요.`
+          return `이 구매 내역을 삭제하시겠습니까? 수강권이 회수되며 포인트는 환불되지 않습니다.${paidWarn} 수강 기간만 바꾸려면 '기간 수정', 다른 계정으로 옮기려면 '이전'을 사용하세요(삭제하지 마세요).`
         })()}
         confirmColor="red"
       />
