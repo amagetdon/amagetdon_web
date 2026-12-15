@@ -1,5 +1,5 @@
 import { logPaymentAttempt, logPaymentError } from '../lib/paymentAttempts'
-import { useState, useEffect, useMemo, useRef, Fragment } from 'react'
+import { useState, useEffect, useMemo, useRef, Fragment, lazy, Suspense } from 'react'
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
@@ -26,6 +26,9 @@ import { PromoCountdownBlock, SeatsBadge, PriceCard, ACCENT } from '../component
 import AfterPurchaseLinkModal from '../components/AfterPurchaseLinkModal'
 import { trackOpenChatJoin } from '../lib/tracking'
 import { logOpenChat } from '../lib/openchatLog'
+import { STATIC_LANDINGS, EBOOK_STATIC_LANDINGS } from '../lib/staticLandings'
+
+const StaticLandingEmbed = lazy(() => import('../components/StaticLandingEmbed'))
 
 function EbookDetailPage() {
   const { id } = useParams()
@@ -453,6 +456,9 @@ function EbookDetailPage() {
     )
   }
 
+  const staticSlug = EBOOK_STATIC_LANDINGS[ebook.id]
+  const staticLanding = staticSlug ? STATIC_LANDINGS[staticSlug] : null
+
   const renderActionButton = () => {
     if (ebook && ebook.is_on_sale === false && !owned) {
       return (
@@ -552,7 +558,17 @@ function EbookDetailPage() {
         <div className="max-w-[1200px] mx-auto px-5">
           <div className="flex gap-8 max-md:flex-col">
             {/* 왼쪽: 표지 + 랜딩 이미지 */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
+              {staticLanding ? (
+                // 받은 HTML 상세 — 표지·상세 이미지 대신 넣는다. 안의 구매 버튼은 오른쪽 구매 버튼과 같은 흐름
+                <div className="rounded-xl overflow-hidden">
+                  <Suspense fallback={<div className="bg-gray-100 min-h-[600px] animate-pulse" />}>
+                    <StaticLandingEmbed src={staticLanding.src} title={ebook.title}
+                      applyHrefs={staticLanding.applyHrefs} applySelectors={staticLanding.applySelectors}
+                      onApply={() => handlePurchaseClick()} />
+                  </Suspense>
+                </div>
+              ) : (<>
               <div className="bg-gray-100 rounded-xl min-h-[500px] flex items-center justify-center overflow-hidden">
                 {ebook.thumbnail_url ? (
                   <img src={ebook.thumbnail_url} alt={ebook.title} className="w-full h-auto" />
@@ -581,6 +597,7 @@ function EbookDetailPage() {
                   </div>
                 )
               })()}
+              </>)}
 
               {(ebook.strengths && ebook.strengths.length > 0) || (ebook.features && ebook.features.length > 0) ? (
                 <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-6 mt-6">

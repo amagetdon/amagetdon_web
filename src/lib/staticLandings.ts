@@ -72,6 +72,14 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     // 프리미엄 플랜 '○명 보는 중' — 그림 속 N 자리에 얹은 칸(index.html cut-09)을 신청자 수로 채운다
     countSelector: '[data-live="viewers"]',
   },
+  // 돈작가 강의 총집본 전자책 유료 상세(움직이는 HTML) — 전자책 25 상세 안에 넣어 쓴다(EBOOK_STATIC_LANDINGS).
+  // '지금 바로 시작하기'(a.cta)는 전자책 결제 흐름
+  'donjakga-ebook': {
+    title: '돈작가 강의 총집본 · AI 사진 콘텐츠 수익화 교과서',
+    description: '원리부터 계정 세팅, 콘텐츠 기획, 수익화, 실전 적용까지 강의의 모든 방법론을 한 권에 담은 156쪽 전자책.',
+    src: '/lp-assets/donjakga-ebook/index.html',
+    redirect: '/ebook/25',
+  },
   // 최형기 AI 병원 홈페이지 블로그 무료특강(12/18 19:30, 움직이는 HTML) — 강의 42. 신청 버튼은 a[href="#apply"]
   'choi-ai-blog-3': {
     title: 'AI 병원 홈페이지 블로그로 월 300 벌기',
@@ -79,6 +87,12 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     src: '/lp-assets/choi-ai-blog-3/index.html',
     redirect: '/course/42',
   },
+}
+
+/** 전자책 상세에 넣는 받은 HTML 랜딩 — 전자책 id → STATIC_LANDINGS slug.
+ *  있으면 전자책 상세의 표지·상세 이미지 자리에 이 화면을 넣고, 랜딩 안 구매 버튼(a.cta 등)은 사이트 결제 흐름을 탄다 */
+export const EBOOK_STATIC_LANDINGS: Record<number, string> = {
+  25: 'donjakga-ebook', // 돈작가 강의 총집본 · AI 사진 콘텐츠 수익화 교과서 (12/15, 49만 원)
 }
 
 /** 강의 상세가 시크릿 화면인지 — 받은 HTML 방식(landing_mode 가 template 아님)이고 그 랜딩이 secret 일 때 */
