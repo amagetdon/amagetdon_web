@@ -27,6 +27,7 @@ import AfterPurchaseLinkModal from '../components/AfterPurchaseLinkModal'
 import { trackOpenChatJoin } from '../lib/tracking'
 import { logOpenChat } from '../lib/openchatLog'
 import { STATIC_LANDINGS, EBOOK_STATIC_LANDINGS } from '../lib/staticLandings'
+import { setChromeHidden } from '../lib/chrome'
 
 const StaticLandingEmbed = lazy(() => import('../components/StaticLandingEmbed'))
 
@@ -429,6 +430,21 @@ function EbookDetailPage() {
     }
   }
 
+  // 시크릿 화면(받은 HTML 랜딩 설정 secret) — 강의 상세와 같게 사이트 헤더·푸터·상담 버튼·상단 배너·관련 전자책·탭 아이콘을 숨긴다
+  const secretSlug = ebook ? EBOOK_STATIC_LANDINGS[ebook.id] : undefined
+  const secret = !!(secretSlug && STATIC_LANDINGS[secretSlug]?.secret)
+  useEffect(() => {
+    if (!secret) return
+    setChromeHidden(true)
+    const icons = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')]
+    const prev = icons.map((l) => l.href)
+    icons.forEach((l) => { l.href = 'data:,' })
+    return () => {
+      setChromeHidden(false)
+      icons.forEach((l, i) => { l.href = prev[i] })
+    }
+  }, [secret])
+
   if (loading) {
     return (
       <section className="w-full bg-white py-10">
@@ -541,7 +557,7 @@ function EbookDetailPage() {
           미리보기 모드 — 저장하지 않은 편집 상태입니다. 실제 화면과 다를 수 있어요.
         </div>
       )}
-      <PromoTopBanner settings={promo?.top_banner} />
+      {!secret && <PromoTopBanner settings={promo?.top_banner} />}
       <SeoHead override={{
         title: ebook.seo?.title || ebook.title,
         description: ebook.seo?.description || undefined,
@@ -717,7 +733,7 @@ function EbookDetailPage() {
       </section>
 
       {/* 관련 전자책 */}
-      {relatedEbooks.length > 0 && (
+      {!secret && relatedEbooks.length > 0 && (
         <section className="w-full bg-white py-12 border-t border-gray-100">
           <div className="max-w-[1200px] mx-auto px-5">
             <h2 className="text-xl font-bold text-gray-900 mb-6">관련 전자책</h2>
