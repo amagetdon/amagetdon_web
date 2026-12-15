@@ -38,6 +38,14 @@
       <img src="/logo.webp" alt="아마겟돈 클래스" />
       <div class="bar"></div>
     </div>
+    <script>
+      // 시크릿 화면(아마겟돈이 드러나지 않아야 하는 랜딩) — 첫 로딩 화면의 로고·탭 제목·탭 아이콘을 지운다.
+      // 주소 목록은 src/lib/staticLandings.ts 의 secret 랜딩과 맞춘다(돈작가 무료특강 강의 148, 돈작가 총집본 전자책 25)
+      (function(){var p=location.pathname.replace(/\/+$/,'');
+        if(!/^\/(course\/148|ebook\/25|lp\/donjakga-free|lp\/donjakga-ebook)$/.test(p))return;
+        var sp=document.getElementById('splash');if(sp){var im=sp.querySelector('img');if(im)im.remove();sp.style.background='#05070d'}
+        document.title='\u200b';var ic=document.querySelector('link[rel~="icon"]');if(ic)ic.href='data:,'})();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- 리포트2.0 로그분석코드 시작 -->

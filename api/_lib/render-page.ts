@@ -4,7 +4,7 @@
 //       (게시판 글은 제목과, 잠기지 않은 무료 글의 요약만)
 
 import { SITE, plain } from './public-data'
-import { isSecretLanding } from '../../src/lib/staticLandings'
+import { isSecretLanding, STATIC_LANDINGS, EBOOK_STATIC_LANDINGS } from '../../src/lib/staticLandings'
 
 const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env
 const SUPABASE_URL = env.SUPABASE_URL || env.VITE_SUPABASE_URL || ''
@@ -351,6 +351,11 @@ const ROUTES: [RegExp, Handler][] = [
     const open = ((await q(`ebooks?id=eq.${m[1]}&${OPEN_EBOOK()}&select=id`)) as unknown[] | null)?.length
     const seo = e.seo || {}
     const who = e.instructor?.name
+    // 시크릿 화면(받은 HTML 랜딩 secret): 사이트 이름 없이 제목만, 검색 노출 안 함, 본문·구조화 데이터 없음
+    const eSlug = EBOOK_STATIC_LANDINGS[e.id]
+    if (eSlug && STATIC_LANDINGS[eSlug]?.secret) {
+      return { title: seo.title || e.title, description: seo.description || e.title, image: seo.ogImage || e.thumbnail_url || undefined, noindex: true, secret: true }
+    }
     const desc = seo.description || `${who ? `${who} 강사의 ` : ''}${e.title} — 아마겟돈 클래스 전자책 (${ebookPrice(e)})`
     return {
       title: seo.title || `${e.title}${who ? ` | ${who}` : ''} - ${site(s)}`,
@@ -589,7 +594,7 @@ function nav(): string {
 function assemble(shell: string, page: Page, s: Settings, path: string): string {
   const title = page.status === 404 ? `페이지를 찾을 수 없습니다 - ${site(s)}` : page.title
   let html = shell.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
-  if (page.secret) html = html.replace(/<link rel="icon"[^>]*>/g, '<link rel="icon" href="data:," />')
+  if (page.secret) html = html.replace(/<link rel="icon"[^>]*>/g, '<link rel="icon" href="data:," />').replace(/<img src="\/logo\.webp"[^>]*>/, '')
   html = html.replace('</head>', `    ${headTags({ ...page, title }, s, path)}\n  </head>`)
   if (page.h1) {
     const main = `${nav()}<main><h1>${esc(page.h1)}</h1>${page.body || ''}</main>${footer(s)}`
