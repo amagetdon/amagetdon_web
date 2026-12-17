@@ -507,12 +507,14 @@ export default function AdminMembers() {
     if (!viewing || !refundTarget || !user || refunding) return
     setRefunding(true)
     try {
-      const isToss = refundTarget.payment_method === 'toss' && refundTarget.payment_key
-      // 링크페이·무통장은 돈이 사이트 밖(토스 링크페이·계좌)에서 오갔으므로 포인트로 돌려주지 않는다 — 환불은 해당 경로에서 직접
-      const isExternal = ['linkpay', 'bank', 'cash'].includes(refundTarget.payment_method ?? '')
+      // 사이트 카드 결제(toss)와 토스 링크페이 결제(linkpay)는 결제 키로 토스 결제를 바로 취소한다
+      // (12/9 링크페이 329만 원 건이 수강권만 회수되고 카드 취소가 8일간 안 됐던 문제 — 링크페이도 자동 취소)
+      const isToss = ['toss', 'linkpay'].includes(refundTarget.payment_method ?? '') && !!refundTarget.payment_key
+      // 무통장·현금(또는 결제 키 없는 링크페이)은 돈이 사이트 밖에서 오갔으므로 포인트로 돌려주지 않는다 — 환불은 해당 경로에서 직접
+      const isExternal = !isToss && ['linkpay', 'bank', 'cash'].includes(refundTarget.payment_method ?? '')
       const refundPoints = !isToss && !isExternal ? refundTarget.price : 0
 
-      // 카드 결제인 경우 토스 결제 취소
+      // 카드·링크페이 결제인 경우 토스 결제 취소 — 실패하면 수강권을 회수하지 않고 멈춘다
       if (isToss) {
         const { data, error: cancelError } = await supabase.functions.invoke('cancel-payment', {
           body: { paymentKey: refundTarget.payment_key, cancelReason: `${refundTarget.title} 환불` },
@@ -570,7 +572,7 @@ export default function AdminMembers() {
 
       const msgs = [`${refundTarget.title} 환불 완료`]
       if (isToss) {
-        msgs.push('카드 결제 취소')
+        msgs.push(refundTarget.payment_method === 'linkpay' ? '링크페이 결제 취소' : '카드 결제 취소')
       } else if (isExternal) {
         msgs.push('결제 금액은 링크페이·계좌에서 직접 환불해 주세요')
       } else if (refundPoints > 0) {
@@ -2158,8 +2160,8 @@ export default function AdminMembers() {
               <>
                 <p className="text-xs text-gray-400 text-center mb-4">
                   "{refundTarget.title}" 수강권이 회수되고<br />
-                  {refundTarget.payment_method === 'toss'
-                    ? `${refundTarget.price.toLocaleString()}원 카드 결제가 취소됩니다.`
+                  {['toss', 'linkpay'].includes(refundTarget.payment_method ?? '') && refundTarget.payment_key
+                    ? `${refundTarget.price.toLocaleString()}원 ${refundTarget.payment_method === 'linkpay' ? '링크페이(토스) ' : ''}결제가 취소됩니다.`
                     : ['linkpay', 'bank', 'cash'].includes(refundTarget.payment_method ?? '')
                       ? `${refundTarget.price.toLocaleString()}원은 자동으로 돌려주지 않습니다. 링크페이(토스)·계좌에서 직접 환불해 주세요.`
                       : refundTarget.price > 0 ? `${refundTarget.price.toLocaleString()}P가 환불됩니다.` : '무료 항목입니다.'}
