@@ -88,6 +88,18 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     src: '/lp-assets/choi-ai-blog-3/index.html',
     redirect: '/course/42',
   },
+  // 최형기 AI 병원 홈페이지 블로그 3기 유료 상세(움직이는 HTML) — 강의 159. 마스터·프리미엄 플랜을 한 강의에서 고른다.
+  // 이 시안은 화면 조각마다 shadow DOM 이라 사이트가 버튼을 직접 못 찾는다 → index.html 맨 아래 연결 스크립트가
+  // 조각 안 버튼을 #lp-proxy 칸(a.cta·.lp-plan·[data-live=viewers])으로 대신 눌러 준다.
+  // 가격 카드·플랜 카드 → 그 플랜 신청, '지금 얼리버드가로 신청하기'·'강의 신청하기' → 신청 흐름, '문의하기' → 카카오 상담
+  'choi-ai-blog-3-paid': {
+    title: 'AI 병원 홈페이지 블로그로 월 300 벌기 3기',
+    description: '최형기 스마트브랜딩 대표의 병원 AI 홈페이지 블로그 4주 과정. 12.26(토) 개강 · 라이브 2회 + 실무 VOD 4과목. 마스터·프리미엄 플랜.',
+    src: '/lp-assets/choi-ai-blog-3-paid/index.html',
+    redirect: '/course/159',
+    planCards: '#lp-proxy .lp-plan',
+    countSelector: '[data-live="viewers"]',
+  },
 }
 
 /** 전자책 상세에 넣는 받은 HTML 랜딩 — 전자책 id → STATIC_LANDINGS slug.
