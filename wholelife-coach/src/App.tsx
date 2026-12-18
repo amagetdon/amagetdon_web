@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import GuideVideo from './GuideVideo'
 import type { Session } from '@supabase/supabase-js'
 import toast from 'react-hot-toast'
 import { supabase } from './supabase'
@@ -33,7 +34,8 @@ export default function App() {
 
   if (!session) {
     return (
-      <div className="min-h-screen grid place-items-center px-4">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-6 px-4 py-10">
+        <GuideVideo className="w-full max-w-3xl" />
         <div className="w-full max-w-md bg-white rounded-3xl shadow-sm border border-slate-200 p-8 text-center">
           <img src="/icon.png" alt="" className="w-24 h-24 mx-auto" />
           <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-brand-dark">{SITE_NAME}</h1>

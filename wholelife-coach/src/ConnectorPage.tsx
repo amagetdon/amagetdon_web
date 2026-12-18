@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import GuideVideo from './GuideVideo'
 import toast from 'react-hot-toast'
 import { supabase } from './supabase'
 import { MCP_URL, SITE_NAME } from './config'
@@ -105,6 +106,8 @@ export default function ConnectorPage() {
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <GuideVideo />
+
       <section className="bg-white rounded-2xl border border-slate-200 p-6">
         <h1 className="text-xl font-extrabold text-brand-dark">내 AI에 홀라이프 코칭봇 연결하기</h1>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
