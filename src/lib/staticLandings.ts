@@ -21,6 +21,8 @@ export interface StaticLanding {
   /** 시크릿 화면 — 이 랜딩을 쓰는 강의·전자책 상세에서 사이트 헤더·푸터·상담 버튼·관련 강의·상단 배너·탭 아이콘을 숨기고,
    *  제목·공유 미리보기에 사이트 이름을 붙이지 않는다(검색 노출 안 함). 목록 숨김은 어드민 강의의 '목록에서 숨기기'로 따로 켠다 */
   secret?: boolean
+  /** 강의 상세의 신청 영역 맨 위(휴대폰에서는 화면 맨 위)에 강의 썸네일을 보여 준다 */
+  heroThumb?: boolean
 }
 
 const EUNWOO_REPLAY = {
@@ -109,6 +111,7 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     src: '/lp-assets/donjakga-paid/index.html',
     redirect: '/course/160',
     secret: true,
+    heroThumb: true,
   },
 }
 
