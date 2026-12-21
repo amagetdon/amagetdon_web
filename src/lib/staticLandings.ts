@@ -100,6 +100,16 @@ export const STATIC_LANDINGS: Record<string, StaticLanding> = {
     planCards: '#lp-proxy .lp-plan',
     countSelector: '[data-live="viewers"]',
   },
+  // 돈작가 이승엽 '폰 하나로 하는 AI 사진 부업' 정규과정 유료 상세(움직이는 HTML) — 강의 160. 단일 플랜(289만).
+  // 이 시안도 화면 조각마다 shadow DOM → index.html 맨 아래 연결 스크립트가 조각 안 신청 버튼 4곳을 #lp-proxy a.cta 로 대신 눌러 준다.
+  // 무료특강(148)과 같이 시크릿 화면
+  'donjakga-paid': {
+    title: '폰 하나로 하는 AI 사진 부업 | 돈작가',
+    description: '얼굴 공개 없이, 직접 촬영 없이 폰 하나로 하는 AI 사진 부업. 12.27(일) 개강 · 온라인 라이브 4주.',
+    src: '/lp-assets/donjakga-paid/index.html',
+    redirect: '/course/160',
+    secret: true,
+  },
 }
 
 /** 전자책 상세에 넣는 받은 HTML 랜딩 — 전자책 id → STATIC_LANDINGS slug.
