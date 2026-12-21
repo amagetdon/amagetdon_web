@@ -95,7 +95,7 @@ function MyClassroomPage() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const tabParam = searchParams.get('tab')
-  const [playingVideo, setPlayingVideo] = useState<{ url: string; title: string } | null>(null)
+  const [playingVideo, setPlayingVideo] = useState<{ url: string; title: string; itemId?: number } | null>(null)
   const { user, profile } = useAuth()
   const [guestBannerDismissed, setGuestBannerDismissed] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
@@ -411,7 +411,7 @@ function MyClassroomPage() {
                 if (v.is_redirect) {
                   window.open(v.url, '_blank', 'noopener,noreferrer')
                 } else {
-                  setPlayingVideo({ url: v.url, title: v.label || item.label })
+                  setPlayingVideo({ url: v.url, title: v.label || item.label, itemId: item.id })
                 }
                 if (user) {
                   progressService.markWatched(user.id, course.id, item.id).catch(() => {})
@@ -704,6 +704,7 @@ function MyClassroomPage() {
           onClose={() => setPlayingVideo(null)}
           videoUrl={playingVideo.url}
           title={playingVideo.title}
+          resume={user && playingVideo.itemId != null ? { userId: user.id, itemId: playingVideo.itemId } : undefined}
         />
       )}
 
