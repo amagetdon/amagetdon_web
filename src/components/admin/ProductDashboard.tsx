@@ -3,6 +3,7 @@ import toast from 'react-hot-toast'
 import { supabase } from '../../lib/supabase'
 import InterviewVideosSection from './InterviewVideosSection'
 import AdSpendSync from './AdSpendSync'
+import LiveInflow from './LiveInflow'
 
 // 관리자 강의·전자책 상세의 '통합 대시보드' 탭.
 // 집계는 서버 함수 get_product_dashboard(관리자 전용)가 하고, 여기서는 표시·연결 상품·광고비 입력만 한다.
@@ -422,6 +423,7 @@ export default function ProductDashboard({ kind, productId }: { kind: Kind; prod
           <h3 className="text-base font-bold text-gray-900">UTM 유입 → 가입 → 신청 → 결제</h3>
           <DimPicker />
         </div>
+        <LiveInflow kind={kind} productId={productId} />
         <div className="grid grid-cols-4 max-md:grid-cols-2 gap-3 mb-2">
           <div className="rounded-lg bg-gray-50 p-3">
             <p className="text-xs text-gray-500">유입 (이 페이지 방문자)</p>
