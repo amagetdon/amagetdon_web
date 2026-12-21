@@ -975,6 +975,9 @@ function CourseDetailPage({ variant }: { variant?: CourseVariant } = {}) {
 
             <div className="md:col-start-2 md:row-start-1 md:row-span-2 max-md:order-2">
               <div className="md:sticky md:top-4">
+                {course.thumbnail_url && STATIC_LANDINGS[(course.landing_mode !== 'template' && staticLandingSlug(course.landing_doc)) || '']?.heroThumb && (
+                  <img src={course.thumbnail_url} alt={course.title} width={1280} height={720} className="w-full h-auto rounded-xl mb-4" />
+                )}
                 <p className="text-sm text-[#2ED573] font-medium">{course.instructor?.name} 강사</p>
                 <h1 className="text-xl font-bold text-gray-900 mt-1">{shownTitle}</h1>
                 {applyCard && applyCard.show_schedule !== false && course.scheduled_at && <ScheduleBlock startsAt={course.scheduled_at} />}
