@@ -87,8 +87,8 @@ export default function AdminCourses() {
     }
   }
 
-  type SortKey = 'title' | 'instructor' | 'type' | 'price' | 'created' | 'enrollments' | 'reviews' | 'rating' | 'scheduled'
-  const [sortKey, setSortKey] = useSessionState<SortKey>('admin:courses:sortKey', 'created')
+  type SortKey = 'title' | 'instructor' | 'type' | 'price' | 'created' | 'enrollments' | 'reviews' | 'rating' | 'scheduled' | 'live'
+  const [sortKey, setSortKey] = useSessionState<SortKey>('admin:courses:sortKey:v2', 'live')
   const [sortAsc, setSortAsc] = useSessionState('admin:courses:sortAsc', false)
   const [page, setPage] = useSessionState('admin:courses:page', 1)
   const PER_PAGE = 10
@@ -191,6 +191,12 @@ export default function AdminCourses() {
     setTypeFilter('all'); setPriceFilter('all'); setRatingFilter('all'); setScheduleFilter('all'); setEnrollStartFilter('all'); setEnrollEndFilter('all'); setInstructorFilter('all'); setCreatedFilter('all'); setPage(1)
   }
 
+  // 라이브 최근순·강사별: 강사마다 가장 최근 강의일시를 구해 그 순서로 강사를 세우고, 같은 강사의 무료·유료를 붙여서 강의일시 최근순으로 놓는다
+  const liveTime = (c: { scheduled_at?: string | null }) => (c.scheduled_at ? new Date(c.scheduled_at).getTime() : -Infinity)
+  const groupKey = (c: { id: number; instructor_id?: number | null }) => (c.instructor_id != null ? `i${c.instructor_id}` : `c${c.id}`)
+  const groupLatest = new Map<string, number>()
+  if (sortKey === 'live') for (const c of filtered) groupLatest.set(groupKey(c), Math.max(groupLatest.get(groupKey(c)) ?? -Infinity, liveTime(c)))
+
   const sorted = [...filtered].sort((a, b) => {
     const dir = sortAsc ? 1 : -1
     const sa = stats[a.id] ?? { enrollmentCount: 0, reviewCount: 0, avgRating: 0 }
@@ -204,6 +210,15 @@ export default function AdminCourses() {
         const av = a.scheduled_at ? new Date(a.scheduled_at).getTime() : -Infinity
         const bv = b.scheduled_at ? new Date(b.scheduled_at).getTime() : -Infinity
         return dir * (av - bv)
+      }
+      case 'live': {
+        const ga = groupLatest.get(groupKey(a)) ?? -Infinity
+        const gb = groupLatest.get(groupKey(b)) ?? -Infinity
+        if (ga !== gb) return gb > ga ? 1 : -1
+        if (groupKey(a) !== groupKey(b)) return groupKey(a).localeCompare(groupKey(b))
+        const la = liveTime(a), lb = liveTime(b)
+        if (la !== lb) return lb > la ? 1 : -1
+        return b.id - a.id
       }
       case 'created': return dir * (new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
       case 'enrollments': return dir * (sa.enrollmentCount - sb.enrollmentCount)
@@ -313,6 +328,10 @@ export default function AdminCourses() {
           <option value="quarter">90일 이내</option>
           <option value="year">1년 이내</option>
         </select>
+        <button onClick={() => { setSortKey('live'); setSortAsc(false); setPage(1) }}
+          className={`py-2 px-3 text-xs rounded-lg border cursor-pointer flex items-center gap-1 ${sortKey === 'live' ? 'bg-[#2ED573] text-white border-[#2ED573] font-bold' : 'bg-white text-gray-600 border-gray-200 hover:text-gray-900'}`}>
+          <i className="ti ti-arrows-sort text-sm" /> 라이브 최근순 · 강사별
+        </button>
         {filterActive && (
           <button onClick={resetFilters}
             className="py-2 px-3 text-xs text-gray-500 hover:text-gray-900 bg-transparent border-none cursor-pointer flex items-center gap-1">
