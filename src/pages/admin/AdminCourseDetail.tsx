@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
+import { adminCourseName } from '../../lib/adminCourseName'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import AdminLayout from '../../components/admin/AdminLayout'
@@ -132,7 +133,7 @@ export default function AdminCourseDetail() {
   // 강사 select 옆 '+추가' 버튼으로 여는 강사 등록 모달
   const [instructorEditing, setInstructorEditing] = useState<Partial<Instructor> | null>(null)
   const [landingCategories, setLandingCategories] = useState<LandingCategory[]>([])
-  const [allCourses, setAllCourses] = useState<{ id: number; title: string }[]>([])
+  const [allCourses, setAllCourses] = useState<{ id: number; title: string; admin_label?: string | null }[]>([])
 
   // 커리큘럼 편집 상태
   const [curriculumItems, setCurriculumItems] = useState<CurriculumRow[]>([])
@@ -579,7 +580,7 @@ export default function AdminCourseDetail() {
     Promise.all([
       instructorService.getAll(),
       landingCategoryService.getAll(),
-      supabase.from('courses').select('id, title').order('sort_order'),
+      supabase.from('courses').select('id, title, admin_label').order('sort_order'),
     ])
       .then(([ins, lcs, coursesRes]) => {
         setInstructors(ins)
@@ -664,6 +665,7 @@ export default function AdminCourseDetail() {
       setSaving(true)
       const courseData = {
         title,
+        admin_label: ((editing.admin_label as string | null | undefined) ?? '').trim() || null,
         instructor_id: editing.instructor_id ?? null,
         course_type: editing.course_type ?? 'free',
         original_price: editing.original_price ?? null,
@@ -965,6 +967,13 @@ export default function AdminCourseDetail() {
                 <label className="text-sm font-bold block mb-1">강의명 *</label>
                 <input value={(editing.title as string) || ''} onChange={(e) => setEditing({ ...editing, title: e.target.value })}
                   className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#2ED573] focus:ring-2 focus:ring-[#2ED573]/10 transition-all" />
+              </div>
+              <div className="w-full">
+                <label className="text-sm font-bold block mb-1">관리용 이름 <span className="text-xs font-normal text-gray-400">어드민 목록에서만 보입니다</span></label>
+                <input value={(editing.admin_label as string) || ''} onChange={(e) => setEditing({ ...editing, admin_label: e.target.value })}
+                  placeholder="예: [유료] 돈작가 1기 · AI 사진 부업"
+                  className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#2ED573] focus:ring-2 focus:ring-[#2ED573]/10 transition-all" />
+                <p className="text-xs text-gray-400 mt-1">형식: [유료/무료] 강사 기수 · 강의 (플랜). 비워 두면 강의명이 그대로 보입니다. 수강생 화면·결제·알림톡에는 쓰이지 않습니다.</p>
               </div>
               <div className="w-[300px] max-sm:w-full">
                 <label className="text-sm font-bold block mb-1">강사</label>
@@ -1345,7 +1354,7 @@ export default function AdminCourseDetail() {
                           const next = e.target.checked ? [...ids, c.id] : ids.filter((i) => i !== c.id)
                           setEditing({ ...editing, related_course_ids: next })
                         }} className="hidden" />
-                        {c.title}
+                        {adminCourseName(c)}
                       </label>
                     )
                   })}
@@ -1370,7 +1379,7 @@ export default function AdminCourseDetail() {
                         const next = e.target.checked ? [...ids, c.id] : ids.filter((i) => i !== c.id)
                         setEditing({ ...editing, review_course_ids: next })
                       }} className="hidden" />
-                      {c.title}
+                        {adminCourseName(c)}
                     </label>
                   )
                 })}

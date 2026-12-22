@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { adminCourseName } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import { withTimeout } from '../../lib/fetchWithTimeout'
 import { useVisibilityRefresh } from '../../hooks/useVisibilityRefresh'
@@ -23,7 +24,7 @@ function cleanCourseDiscounts(v: unknown): Record<string, number> | null {
   return Object.keys(out).length > 0 ? out : null
 }
 
-interface ProductLite { id: number; title: string }
+interface ProductLite { id: number; title: string; admin_label?: string | null }
 
 const COUPON_EVENT_CODES = ['coupon_issued', 'coupon_expiring_d3', 'coupon_expiring_d1', 'coupon_expired']
 
@@ -61,7 +62,7 @@ export default function AdminCoupons() {
       setLoading(true)
       const [data, coursesRes, ebooksRes] = await withTimeout(Promise.all([
         couponService.getAll(),
-        supabase.from('courses').select('id, title').order('sort_order').order('created_at', { ascending: false }),
+        supabase.from('courses').select('id, title, admin_label').order('sort_order').order('created_at', { ascending: false }),
         supabase.from('ebooks').select('id, title').order('sort_order').order('created_at', { ascending: false }),
       ]))
       setCoupons(data)
@@ -141,11 +142,11 @@ export default function AdminCoupons() {
     if (c.applies_to === 'course') {
       const map = courseDiscountMap(c)
       if (map) {
-        return '강의별: ' + Object.entries(map).map(([id, amt]) => `${courses.find((cs) => cs.id === Number(id))?.title ?? `#${id}`} -${Number(amt).toLocaleString()}원`).join(' / ')
+        return '강의별: ' + Object.entries(map).map(([id, amt]) => `${adminCourseName(courses.find((cs) => cs.id === Number(id)), `#${id}`)} -${Number(amt).toLocaleString()}원`).join(' / ')
       }
       if (!c.course_id) return '강의 전체'
       const target = courses.find((cs) => cs.id === c.course_id)
-      return `강의: ${target?.title ?? `#${c.course_id}`}`
+      return `강의: ${adminCourseName(target, `#${c.course_id}`)}`
     }
     if (c.applies_to === 'ebook') {
       if (!c.ebook_id) return '전자책 전체'
@@ -366,7 +367,7 @@ export default function AdminCoupons() {
                 <select value={(editing.course_id as number | null) ?? ''} onChange={(e) => setEditing({ ...editing, course_id: e.target.value ? Number(e.target.value) : null })}
                   className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#2ED573] focus:ring-2 focus:ring-[#2ED573]/10 transition-all bg-white">
                   <option value="">전체 강의에 적용</option>
-                  {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+                  {courses.map((c) => <option key={c.id} value={c.id}>{adminCourseName(c)}</option>)}
                 </select>
               )}
               {editing.applies_to === 'course' && (() => {
@@ -382,7 +383,7 @@ export default function AdminCoupons() {
                         <select value={cid} onChange={(e) => { const next = [...rows]; next[i] = [e.target.value, amt]; setRows(next) }}
                           className="flex-1 min-w-0 border border-gray-300 rounded-lg px-2 py-2 text-sm bg-white">
                           <option value="">강의 선택</option>
-                          {courses.map((c) => <option key={c.id} value={String(c.id)}>{c.title}</option>)}
+                          {courses.map((c) => <option key={c.id} value={String(c.id)}>{adminCourseName(c)}</option>)}
                         </select>
                         <input type="number" min={0} value={amt || ''} placeholder="할인액(원)"
                           onChange={(e) => { const next = [...rows]; next[i] = [cid, Number(e.target.value) || 0]; setRows(next) }}

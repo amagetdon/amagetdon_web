@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { adminCourseName } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import { supabase } from '../../lib/supabase'
 import { courseExpiry } from '../../lib/linkpayMatch'
@@ -315,7 +316,7 @@ export default function BankDepositInbox({ courses }: { courses: CourseWithInstr
                   <select value={courseId} onChange={(e) => setCourseId(e.target.value ? Number(e.target.value) : '')}
                     className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#2ED573] bg-white">
                     <option value="">강의 선택</option>
-                    {courses.map((c) => <option key={c.id} value={c.id}>{c.id} · {c.title}</option>)}
+                    {courses.map((c) => <option key={c.id} value={c.id}>{c.id} · {adminCourseName(c)}</option>)}
                   </select>
                 </div>
 

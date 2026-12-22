@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { adminCourseName, adminCourseNameWithInstructor, adminCourseMatches } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import AdminFormModal from './AdminFormModal'
 import { supabase } from '../../lib/supabase'
@@ -110,8 +111,8 @@ export default function ManualPaymentSection({
 
   const filteredCourses = [...courses]
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-    .filter((c) => !courseSearch || c.title.includes(courseSearch) || (c.instructor?.name || '').includes(courseSearch))
-  const courseTitle = (id: number | null) => courses.find((c) => c.id === id)?.title ?? (id ? `#${id}` : '-')
+    .filter((c) => adminCourseMatches(c, courseSearch))
+  const courseTitle = (id: number | null) => adminCourseName(courses.find((c) => c.id === id), id ? `#${id}` : '-')
   const modeLabel: Record<string, string> = { attached: '0원 수강권에 채움', top_up: '기존 결제에 합산', inserted: '새 수강권' }
 
   return (
@@ -207,7 +208,7 @@ export default function ManualPaymentSection({
                     onClick={() => setCourseId(courseId === c.id ? '' : c.id)}
                     className={`w-full text-left px-3 py-2 text-sm border-none cursor-pointer flex items-center justify-between ${courseId === c.id ? 'bg-[#2ED573]/10 text-gray-900' : 'bg-white text-gray-700 hover:bg-gray-50'}`}
                   >
-                    <span>{c.instructor?.name && <span className="text-xs text-gray-400 mr-1">[{c.instructor.name}]</span>}{c.title}</span>
+                    <span>{adminCourseNameWithInstructor(c)}</span>
                     {courseId === c.id && <i className="ti ti-check text-[#2ED573]" />}
                   </button>
                 ))}

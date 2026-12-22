@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { adminCourseName } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import { supabase } from '../../lib/supabase'
 import InterviewVideosSection from './InterviewVideosSection'
@@ -889,10 +890,10 @@ function LinkModal({ kind, productId, current, cohort, onClose, onSaved }: {
 
   useEffect(() => {
     Promise.all([
-      supabase.from('courses').select('id, title').order('id', { ascending: false }),
+      supabase.from('courses').select('id, title, admin_label').order('id', { ascending: false }),
       supabase.from('ebooks').select('id, title').order('id', { ascending: false }),
     ]).then(([c, e]) => {
-      setCourses(((c.data ?? []) as { id: number; title: string }[]).filter((x) => !(kind === 'course' && x.id === productId)))
+      setCourses(((c.data ?? []) as { id: number; title: string; admin_label: string | null }[]).filter((x) => !(kind === 'course' && x.id === productId)).map((x) => ({ id: x.id, title: adminCourseName(x) })))
       setEbooks(((e.data ?? []) as { id: number; title: string }[]).filter((x) => !(kind === 'ebook' && x.id === productId)))
     })
   }, [kind, productId])

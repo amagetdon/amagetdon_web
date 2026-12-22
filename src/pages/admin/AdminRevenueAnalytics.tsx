@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { adminCourseName } from '../../lib/adminCourseName'
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   ComposedChart, Line,
@@ -99,7 +100,7 @@ export default function AdminRevenueAnalytics() {
         const [purchaseRes, courseRes, ebookRes, instructorRes, pointRes, profileRes, boardPostRes] = await withTimeout(Promise.all([
           // 1,000행 제한에 잘리지 않게 끝까지 (lib/fetchAllRows)
           fetchAllRows((from, to) => supabase.from('purchases').select('id, user_id, course_id, ebook_id, board_post_id, board_instructor_id, title, price, purchased_at, payment_method').order('id').range(from, to)),
-          supabase.from('courses').select('id, title, instructor_id, course_type'),
+          supabase.from('courses').select('id, title, admin_label, instructor_id, course_type'),
           supabase.from('ebooks').select('id, title, instructor_id'),
           supabase.from('instructors').select('id, name'),
           fetchAllRows((from, to) => supabase.from('point_logs').select('amount, type, created_at').order('id').range(from, to)),
@@ -288,7 +289,7 @@ export default function AdminRevenueAnalytics() {
     for (const p of filteredPurchases) {
       if (!p.course_id) continue
       const course = courseMap.get(p.course_id)
-      const title = course?.title ?? p.title
+      const title = course ? adminCourseName(course) : p.title
       const existing = map.get(p.course_id) ?? { title, revenue: 0, count: 0 }
       existing.revenue += p.price
       existing.count += 1

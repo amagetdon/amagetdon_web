@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { adminCourseNameWithInstructor, adminCourseMatches } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import { withTimeout } from '../../lib/fetchWithTimeout'
 import { useVisibilityRefresh } from '../../hooks/useVisibilityRefresh'
@@ -169,7 +170,7 @@ export default function AdminSchedules() {
                   {(() => {
                     const filteredCourses = courses
                       .filter((c) => !editing.instructor_id || c.instructor?.id === (editing.instructor_id as number))
-                      .filter((c) => !courseSearch || c.title.includes(courseSearch) || (c.instructor?.name || '').includes(courseSearch))
+                      .filter((c) => adminCourseMatches(c, courseSearch))
                     if (filteredCourses.length === 0) return (
                       <div className="px-3 py-4 text-sm text-gray-400 text-center">강의가 없습니다.</div>
                     )
@@ -196,8 +197,7 @@ export default function AdminSchedules() {
                         }`}
                       >
                         <span>
-                          {c.instructor?.name && <span className="text-xs text-gray-400 mr-1">[{c.instructor.name}]</span>}
-                          {c.title}
+                          {adminCourseNameWithInstructor(c)}
                         </span>
                         {(editing.course_id as number) === c.id && <i className="ti ti-check text-[#2ED573] text-sm" />}
                       </button>

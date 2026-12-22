@@ -184,6 +184,8 @@ export interface Course {
   // 가격을 "월 N원 (M개월 할부 시)" 로 표시. 0 이면 할부 미적용(원가 그대로 표시).
   installment_months: number
   course_type: 'free' | 'premium' | 'pre_alert'
+  // 어드민 목록에서만 보이는 관리용 이름. 비어 있으면 title 을 쓴다. (수강생 화면·구매 이름에는 안 쓴다)
+  admin_label?: string | null
   enrollment_start: string | null
   enrollment_deadline: string | null
   // 강의 진행 일시. UI 에서 강의일시로 입력받고 schedules 테이블과 1:1 동기화된다.

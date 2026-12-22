@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { adminCourseName, adminCourseNameWithInstructor, adminCourseMatches } from '../../lib/adminCourseName'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { supabase } from '../../lib/supabase'
@@ -79,7 +80,7 @@ export default function LinkpayInbox({
   }, [payments, filter, q])
 
   const selected = payments.find((p) => p.id === selectedId) ?? null
-  const courseTitle = (id: number | null | '') => courses.find((c) => c.id === id)?.title ?? (id ? `#${id}` : '')
+  const courseTitle = (id: number | null | '') => adminCourseName(courses.find((c) => c.id === id), id ? `#${id}` : '')
 
   const select = async (p: LinkpayPayment) => {
     setSelectedId(p.id)
@@ -197,7 +198,7 @@ export default function LinkpayInbox({
 
   const filteredCourses = [...courses]
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-    .filter((c) => !courseSearch || c.title.includes(courseSearch) || (c.instructor?.name || '').includes(courseSearch))
+    .filter((c) => adminCourseMatches(c, courseSearch))
 
   const FILTERS: { key: Filter; label: string; n: number }[] = [
     { key: 'todo', label: '처리 필요', n: counts.todo },
@@ -374,7 +375,7 @@ export default function LinkpayInbox({
                         >
                           <option value="">강의 선택</option>
                           {[...courses].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).map((c) => (
-                            <option key={c.id} value={c.id}>{c.instructor?.name ? `[${c.instructor.name}] ` : ''}{c.title}</option>
+                            <option key={c.id} value={c.id}>{adminCourseNameWithInstructor(c)}</option>
                           ))}
                         </select>
                         {selected.purchase_id && (
@@ -466,7 +467,7 @@ export default function LinkpayInbox({
                           onClick={() => { setCourseId(c.id); setCourseSearch('') }}
                           className={`w-full text-left px-3 py-2 text-sm border-none cursor-pointer flex items-center justify-between gap-2 ${courseId === c.id ? 'bg-[#2ED573]/10' : 'bg-white hover:bg-gray-50'}`}
                         >
-                          <span className="truncate">{c.instructor?.name && <span className="text-xs text-gray-400 mr-1">[{c.instructor.name}]</span>}{c.title}</span>
+                          <span className="truncate">{adminCourseNameWithInstructor(c)}</span>
                           {courseId === c.id && <i className="ti ti-check text-[#2ED573]" />}
                         </button>
                       ))}
