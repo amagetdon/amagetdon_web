@@ -40,7 +40,8 @@ export function guessCourseId(orderName: string | null, courses: CourseWithInstr
     (t: string) => !cohort || new RegExp(`(^|[^\\d])${cohort}\\s*기`).test(t),
     (t: string) => !level || t.includes(level),
   ]) {
-    const narrowed = pool.filter((c) => keep(c.title))
+    // 공개 제목에서 기수를 뺐으므로(12/22) 기수·등급은 관리용 이름(admin_label)에서도 찾는다
+    const narrowed = pool.filter((c) => keep(`${c.title} ${c.admin_label ?? ''}`))
     if (narrowed.length) pool = narrowed
   }
   // 겹치는 단어가 같으면 주문명에 없는 단어가 적은 강의(예: '2기'가 붙지 않은 쪽)를 고른다
