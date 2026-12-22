@@ -183,6 +183,8 @@ export const courseService = {
     const insertPayload = {
       ...rest,
       title: newTitle,
+      // 관리용 이름은 복사하지 않는다 (같은 이름이 두 개 생기면 목록에서 헷갈린다)
+      admin_label: null,
       sort_order: maxOrder + 1,
       ...(options?.isPublished !== undefined ? { is_published: options.isPublished } : {}),
     }

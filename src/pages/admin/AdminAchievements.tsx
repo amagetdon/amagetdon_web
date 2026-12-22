@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { adminCourseNameWithInstructor } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import { withTimeout } from '../../lib/fetchWithTimeout'
 import { useVisibilityRefresh } from '../../hooks/useVisibilityRefresh'
@@ -246,7 +247,7 @@ export default function AdminAchievements() {
               >
                 <option value="">선택 안함</option>
                 {courses.map((c) => (
-                  <option key={c.id} value={c.id}>{c.instructor?.name ? `[${c.instructor.name}] ` : ''}{c.title}</option>
+                  <option key={c.id} value={c.id}>{adminCourseNameWithInstructor(c)}</option>
                 ))}
               </select>
             </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { adminCourseName, adminCourseMatches } from '../../lib/adminCourseName'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
@@ -132,7 +133,7 @@ export default function AdminCourses() {
   }
 
   const filtered = courses.filter((c) => {
-    if (search && !c.title.includes(search) && !(c.instructor?.name || '').includes(search)) return false
+    if (search && !adminCourseMatches(c, search)) return false
     if (typeFilter !== 'all' && c.course_type !== typeFilter) return false
     if (priceFilter !== 'all') {
       const p = effectivePrice(c)
@@ -202,7 +203,7 @@ export default function AdminCourses() {
     const sa = stats[a.id] ?? { enrollmentCount: 0, reviewCount: 0, avgRating: 0 }
     const sb = stats[b.id] ?? { enrollmentCount: 0, reviewCount: 0, avgRating: 0 }
     switch (sortKey) {
-      case 'title': return dir * a.title.localeCompare(b.title)
+      case 'title': return dir * adminCourseName(a).localeCompare(adminCourseName(b))
       case 'instructor': return dir * (a.instructor?.name || '').localeCompare(b.instructor?.name || '')
       case 'type': return dir * a.course_type.localeCompare(b.course_type)
       case 'price': return dir * ((a.sale_price ?? a.original_price ?? 0) - (b.sale_price ?? b.original_price ?? 0))
@@ -381,7 +382,8 @@ export default function AdminCourses() {
                         </div>
                       </td>
                       <td className="px-4 py-3 font-medium">
-                        {course.title}
+                        {adminCourseName(course)}
+                        {course.admin_label?.trim() && <span className="block text-xs font-normal text-gray-400 truncate">{course.title}</span>}
                         {course.is_unlisted && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 align-middle">목록 숨김</span>}
                       </td>
                       <td className="px-4 py-3 text-gray-500">{course.instructor?.name || '-'}</td>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { adminCourseName, adminCourseNameWithInstructor, adminCourseMatches } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import { withTimeout } from '../../lib/fetchWithTimeout'
 import { useVisibilityRefresh } from '../../hooks/useVisibilityRefresh'
@@ -144,7 +145,7 @@ export default function AdminReviews() {
         >
           <option value="all">전체 강의</option>
           {courses.map((c) => (
-            <option key={c.id} value={c.id}>{c.title}</option>
+            <option key={c.id} value={c.id}>{adminCourseName(c)}</option>
           ))}
         </select>
         <select
@@ -330,7 +331,7 @@ export default function AdminReviews() {
                     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
                     .filter((c) => {
                       const q = courseSearch.trim().toLowerCase()
-                      return !q || c.title.toLowerCase().includes(q) || (c.instructor?.name || '').toLowerCase().includes(q)
+                      return adminCourseMatches(c, q)
                     })
                     .map((c) => (
                       <button
@@ -351,8 +352,7 @@ export default function AdminReviews() {
                         }`}
                       >
                         <span>
-                          {c.instructor?.name && <span className="text-xs text-gray-400 mr-1">[{c.instructor.name}]</span>}
-                          {c.title}
+                          {adminCourseNameWithInstructor(c)}
                         </span>
                         {(editing.course_id as number) === c.id && <i className="ti ti-check text-[#2ED573] text-sm" />}
                       </button>

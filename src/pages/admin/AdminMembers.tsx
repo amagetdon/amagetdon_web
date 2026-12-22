@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import { adminCourseName, adminCourseMatches } from '../../lib/adminCourseName'
 import { useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { withTimeout } from '../../lib/fetchWithTimeout'
@@ -66,7 +67,7 @@ export default function AdminMembers() {
   // 엑셀로 회원 고르기 결과 — 파일 이름, 파일 안 사람 수, 찾은 회원 수, 못 찾은 값, 같은 연락처 계정이 여럿이던 건수
   const [bulkExcel, setBulkExcel] = useState<{ fileName: string; total: number; matched: number; unmatched: string[]; multi: number } | null>(null)
   const [bulkExcelReading, setBulkExcelReading] = useState(false)
-  const [allCourses, setAllCourses] = useState<{ id: number; title: string; duration_days: number; enrollment_deadline: string | null }[]>([])
+  const [allCourses, setAllCourses] = useState<{ id: number; title: string; admin_label?: string | null; duration_days: number; enrollment_deadline: string | null }[]>([])
   const [allEbooks, setAllEbooks] = useState<{ id: number; title: string; duration_days: number }[]>([])
   const [allBoardInstructors, setAllBoardInstructors] = useState<{ id: number; name: string; newsletter_price: number | null; newsletter_months: number }[]>([])
   const [allBoardPosts, setAllBoardPosts] = useState<{ id: number; title: string; instructor_name: string | null }[]>([])
@@ -208,13 +209,13 @@ export default function AdminMembers() {
   const loadGrantItems = async () => {
     if (allCourses.length > 0) return
     const [c, e, bi, bp] = await Promise.all([
-      supabase.from('courses').select('id, title, duration_days, enrollment_deadline').order('sort_order'),
+      supabase.from('courses').select('id, title, admin_label, duration_days, enrollment_deadline').order('sort_order'),
       supabase.from('ebooks').select('id, title, duration_days').order('sort_order'),
       supabase.from('instructors').select('id, name, newsletter_price, newsletter_months').order('sort_order'),
       // 유료 글만 — 무료 글은 부여할 열람권이 없다. (board_posts 직접 SELECT 는 관리자 전용 RLS)
       supabase.from('board_posts').select('id, title, instructor:instructors(name)').eq('is_published', true).eq('is_paid', true).order('created_at', { ascending: false }),
     ])
-    setAllCourses((c.data ?? []) as { id: number; title: string; duration_days: number; enrollment_deadline: string | null }[])
+    setAllCourses((c.data ?? []) as { id: number; title: string; admin_label?: string | null; duration_days: number; enrollment_deadline: string | null }[])
     setAllEbooks((e.data ?? []) as { id: number; title: string; duration_days: number }[])
     setAllBoardInstructors((bi.data ?? []) as { id: number; name: string; newsletter_price: number | null; newsletter_months: number }[])
     setAllBoardPosts(((bp.data ?? []) as { id: number; title: string; instructor: { name: string } | { name: string }[] | null }[]).map((p) => ({
@@ -1041,7 +1042,7 @@ export default function AdminMembers() {
   // 수강권 부여 모달: 검색어로 필터링한 강의/전자책 목록
   const grantItems = grantType === 'course' ? allCourses : grantType === 'ebook' ? allEbooks : []
   const grantFilteredItems = grantQuery.trim()
-    ? grantItems.filter((i) => i.title.toLowerCase().includes(grantQuery.trim().toLowerCase()))
+    ? grantItems.filter((i) => adminCourseMatches(i, grantQuery))
     : grantItems
 
   // 뉴스레터 부여: 검색어로 필터링한 강사/유료 글 목록
@@ -1211,7 +1212,7 @@ export default function AdminMembers() {
             className="w-full border border-gray-200 rounded-lg pl-3 pr-9 py-2.5 text-sm outline-none focus:border-[#2ED573] bg-white"
             placeholder={grantType === 'course' ? '강의 검색 또는 선택' : '전자책 검색 또는 선택'}
             autoComplete="off"
-            displayValue={(id: string) => grantItems.find((i) => String(i.id) === id)?.title ?? ''}
+            displayValue={(id: string) => adminCourseName(grantItems.find((i) => String(i.id) === id))}
             onChange={(e) => setGrantQuery(e.target.value)}
           />
           <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-2.5 bg-transparent border-none cursor-pointer">
@@ -1229,7 +1230,7 @@ export default function AdminMembers() {
                 value={String(item.id)}
                 className="cursor-pointer px-3 py-2 text-sm text-gray-700 data-[focus]:bg-[#2ED573]/10 data-[selected]:font-bold data-[selected]:text-[#2ED573]"
               >
-                {item.title}
+                {adminCourseName(item)}
               </ComboboxOption>
             ))}
           </ComboboxOptions>

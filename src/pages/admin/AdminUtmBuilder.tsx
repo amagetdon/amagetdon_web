@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { adminCourseName } from '../../lib/adminCourseName'
 import toast from 'react-hot-toast'
 import AdminLayout from '../../components/admin/AdminLayout'
 import { supabase } from '../../lib/supabase'
@@ -121,11 +122,11 @@ export default function AdminUtmBuilder() {
     fetchLinks()
     Promise.all([
       supabase.from('instructors').select('id, name').order('name'),
-      supabase.from('courses').select('id, title, instructor_id').order('id', { ascending: false }),
+      supabase.from('courses').select('id, title, admin_label, instructor_id').order('id', { ascending: false }),
       supabase.from('ebooks').select('id, title, instructor_id').order('id', { ascending: false }),
     ]).then(([ins, crs, ebs]) => {
       setInstructors(((ins.data ?? []) as { id: number; name: string }[]).map((r) => ({ id: r.id, name: r.name })))
-      setCourses(((crs.data ?? []) as { id: number; title: string; instructor_id: number | null }[]).map((r) => ({ id: r.id, name: r.title, instructor_id: r.instructor_id })))
+      setCourses(((crs.data ?? []) as { id: number; title: string; admin_label: string | null; instructor_id: number | null }[]).map((r) => ({ id: r.id, name: adminCourseName(r), instructor_id: r.instructor_id })))
       setEbooks(((ebs.data ?? []) as { id: number; title: string; instructor_id: number | null }[]).map((r) => ({ id: r.id, name: r.title, instructor_id: r.instructor_id })))
     })
   }, [fetchLinks])
